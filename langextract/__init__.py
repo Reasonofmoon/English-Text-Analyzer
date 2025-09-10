@@ -14,15 +14,12 @@
 
 """LangExtract: A Python library for extracting structured and grounded information from text using LLMs."""
 
-from __future__ import annotations
-
-from collections.abc import Iterable, Sequence
+# __init__.py의 기존 코드 유지하고 다음 부분만 수정
 import os
-from typing import Any, cast, Type, TypeVar
 import warnings
+from typing import Any, cast, Iterable, Sequence, Type, TypeVar
 
 import dotenv
-
 from langextract import annotation
 from langextract import data
 from langextract import exceptions
@@ -32,6 +29,8 @@ from langextract import prompting
 from langextract import resolver
 from langextract import schema
 from langextract import visualization
+# 새로 추가
+from langextract import education
 
 __all__ = [
     "extract",
@@ -45,7 +44,11 @@ __all__ = [
     "resolver",
     "schema",
     "visualization",
+    # 새로 추가
+    "education",
 ]
+
+# 나머지 코드는 그대로 유지
 
 LanguageModelT = TypeVar("LanguageModelT", bound=inference.BaseLanguageModel)
 

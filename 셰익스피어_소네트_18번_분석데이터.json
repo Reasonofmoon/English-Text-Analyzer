@@ -1,0 +1,301 @@
+{
+  "title": "셰익스피어 소네트 18번",
+  "text": "Shall I compare thee to a summer's day?\nThou art more lovely and more temperate:\nRough winds do shake the darling buds of May,\nAnd summer's lease hath all too short a date:\nSometime too hot the eye of heaven shines,\nAnd often is his gold complexion dimm'd;\nAnd every fair from fair sometime declines,\nBy chance or nature's changing course, untrimm'd;\nBut thy eternal summer shall not fade,\nNor lose possession of that fair thou owest;\nNor shall Death brag thou wander'st in his shade,\nWhen in eternal lines to time thou growest:\nSo long as men can breathe or eyes can see,\nSo long lives this, and this gives life to thee.",
+  "analysis_date": "2025년 09월 09일",
+  "word_count": 114,
+  "char_count": 621,
+  "aspects": {
+    "rhetorical_devices": {
+      "name": "수사법 분석",
+      "extractions": [
+        {
+          "class": "simile",
+          "text": "Shall I compare thee to a summer's day?",
+          "attributes": {
+            "type": "simile",
+            "comparison": "beloved = summer's day",
+            "emotion": "admiration_inquiry",
+            "educational_note": "연인을 여름날에 비유하는 질문으로 시작하여, 이후 연인의 우월성을 부각합니다."
+          },
+          "position": {
+            "start": 0,
+            "end": 39
+          }
+        },
+        {
+          "class": "metaphor",
+          "text": "summer's lease",
+          "attributes": {
+            "type": "metaphor",
+            "comparison": "summer = leased property",
+            "meaning": "summer is temporary and fleeting",
+            "effect": "emphasizes the transient nature of natural beauty and time",
+            "educational_note": "시간의 덧없음을 부동산 임대 계약에 비유하여 표현합니다."
+          },
+          "position": {
+            "start": 131,
+            "end": 145
+          }
+        },
+        {
+          "class": "characterization",
+          "text": "Rough winds do shake the darling buds of May",
+          "attributes": {
+            "method": "indirect_characterization",
+            "trait": "fragility_delicacy",
+            "technique": "personification",
+            "educational_note": "꽃봉오리에 '사랑스러운'이라는 인간적 감정을 부여하여 연약함을 강조합니다."
+          },
+          "position": {
+            "start": 81,
+            "end": 125
+          }
+        },
+        {
+          "class": "tone",
+          "text": "And summer's lease hath all too short a date:",
+          "attributes": {
+            "tone": "melancholy_reflective",
+            "technique": "personification_metaphor",
+            "emotion": "sadness_resignation",
+            "educational_note": "여름을 임대 계약을 가진 존재로 의인화하여 시간의 유한성을 표현하며, 덧없음에 대한 성찰적 어조를 드러냅니다."
+          },
+          "position": {
+            "start": 127,
+            "end": 172
+          }
+        },
+        {
+          "class": "metaphor",
+          "text": "the eye of heaven",
+          "attributes": {
+            "type": "metaphor",
+            "comparison": "sun = eye",
+            "meaning": "the sun as a watchful, powerful entity",
+            "effect": "elevates the sun to a divine or sentient observer",
+            "educational_note": "태양을 하늘의 눈으로 비유하여 신성함과 감시의 의미를 부여합니다."
+          },
+          "position": {
+            "start": 190,
+            "end": 207
+          }
+        },
+        {
+          "class": "characterization",
+          "text": "And often is his gold complexion dimm'd;",
+          "attributes": {
+            "method": "indirect_characterization",
+            "trait": "imperfection_vulnerability",
+            "technique": "personification",
+            "educational_note": "태양에 인간의 얼굴색과 성별을 부여하여 생동감과 유한성을 표현합니다."
+          },
+          "position": {
+            "start": 216,
+            "end": 256
+          }
+        },
+        {
+          "class": "metaphor",
+          "text": "thy eternal summer",
+          "attributes": {
+            "type": "metaphor",
+            "comparison": "beloved's enduring beauty/youth = eternal summer",
+            "meaning": "the beloved's beauty is everlasting, unlike natural summer",
+            "effect": "highlights the beloved's superior and immortal beauty",
+            "educational_note": "연인의 영원한 아름다움을 영원한 여름에 비유하여 불멸성을 강조합니다."
+          },
+          "position": {
+            "start": 355,
+            "end": 373
+          }
+        },
+        {
+          "class": "characterization",
+          "text": "Nor shall Death brag thou wander'st in his shade",
+          "attributes": {
+            "method": "indirect_characterization",
+            "trait": "boastfulness_dominance",
+            "technique": "personification",
+            "educational_note": "죽음을 의인화하여 오만하고 소유욕 강한 존재로 묘사, 시의 불멸성을 강조합니다."
+          },
+          "position": {
+            "start": 435,
+            "end": 483
+          }
+        },
+        {
+          "class": "metaphor",
+          "text": "eternal lines",
+          "attributes": {
+            "type": "metaphor",
+            "comparison": "poem = eternal lines",
+            "meaning": "the poem grants immortality",
+            "effect": "asserts the power of poetry to preserve beauty and memory",
+            "educational_note": "시 자체를 영원한 선에 비유하여 문학의 불멸성을 주장합니다."
+          },
+          "position": {
+            "start": 493,
+            "end": 506
+          }
+        },
+        {
+          "class": "style",
+          "text": "So long as men can breathe or eyes can see, So long lives this, and this gives life to thee.",
+          "attributes": {
+            "technique": "repetition_hyperbole",
+            "effect": "emphasizes the poem's enduring power and the beloved's immortality",
+            "rhythm": "declarative_emphatic",
+            "educational_note": "반복과 과장법을 통해 시의 영원한 힘과 연인의 불멸성을 강조하며, 단호하고 확신에 찬 리듬을 형성합니다."
+          },
+          "position": {
+            "start": 529,
+            "end": 621
+          }
+        }
+      ],
+      "count": 10
+    },
+    "sound_devices": {
+      "name": "음성 기법 분석",
+      "extractions": [
+        {
+          "class": "style",
+          "text": "fair from fair",
+          "attributes": {
+            "technique": "alliteration",
+            "effect": "Creates a smooth, flowing sound, emphasizing the transient nature of beauty.",
+            "rhythm": "smooth",
+            "educational_note": "같은 자음 'f'의 반복으로 부드러운 운율을 형성하며 아름다움의 덧없음을 강조합니다."
+          },
+          "position": {
+            "start": 267,
+            "end": 281
+          }
+        },
+        {
+          "class": "style",
+          "text": "day/May, temperate/date, shines/declines, dimm'd/untrimm'd, fade/shade, owest/growest, see/thee",
+          "attributes": {
+            "technique": "rhyme_scheme (ABAB CDCD EFEF GG)",
+            "effect": "Provides musicality, structure, and a sense of completeness. The final couplet offers a conclusive statement.",
+            "rhythm": "structured_musical",
+            "educational_note": "셰익스피어 소네트의 전형적인 각운 패턴으로 음악성을 부여하고 시의 구조적 안정감을 높입니다. 마지막 연은 결론적인 메시지를 전달합니다."
+          },
+          "position": {
+            "start": null,
+            "end": null
+          }
+        },
+        {
+          "class": "style",
+          "text": "Shall I compare thee to a summer's day?",
+          "attributes": {
+            "technique": "iambic_pentameter",
+            "effect": "Creates a natural, conversational flow while maintaining a formal tone, contributing to the poem's contemplative and enduring nature.",
+            "rhythm": "steady_conversational",
+            "educational_note": "약강 5보격의 규칙적인 리듬으로 자연스러운 대화체와 격식 있는 분위기를 동시에 형성하며, 시의 사색적이고 영원한 특성을 부각합니다."
+          },
+          "position": {
+            "start": 0,
+            "end": 39
+          }
+        },
+        {
+          "class": "style",
+          "text": "So long as men can breathe or eyes can see, So long lives this, and this gives life to thee.",
+          "attributes": {
+            "technique": "anaphora (repetition of 'So long')",
+            "effect": "Emphasizes the enduring quality of the beloved's beauty and the poem's power to immortalize it, creating a sense of solemnity and certainty.",
+            "rhythm": "emphatic_solemn",
+            "educational_note": "'So long'의 반복을 통해 사랑하는 이의 아름다움과 시의 불멸화 능력을 강조하며, 엄숙하고 확고한 느낌을 줍니다."
+          },
+          "position": {
+            "start": 529,
+            "end": 621
+          }
+        }
+      ],
+      "count": 4
+    },
+    "themes_symbols": {
+      "name": "주제와 상징 분석",
+      "extractions": [
+        {
+          "class": "theme",
+          "text": "But thy eternal summer shall not fade, Nor lose possession of that fair thou owest; Nor shall Death brag thou wander'st in his shade, When in eternal lines to time thou growest: So long as men can breathe or eyes can see, So long lives this, and this gives life to thee.",
+          "attributes": {
+            "theme": "Immortality through Art",
+            "symbol": "eternal lines (of the poem)",
+            "meaning": "The poem asserts that the beloved's beauty and essence will be preserved forever, transcending the decay of time and death, through the enduring power of the verse itself.",
+            "educational_note": "This is a central theme in many of Shakespeare's sonnets, where poetry is presented as a means to defy mortality and immortalize the subject, contributing to the overall meaning by elevating the power of art."
+          },
+          "position": {
+            "start": 351,
+            "end": 621
+          }
+        },
+        {
+          "class": "theme",
+          "text": "Rough winds do shake the darling buds of May, And summer's lease hath all too short a date: Sometime too hot the eye of heaven shines, And often is his gold complexion dimm'd; And every fair from fair sometime declines, By chance or nature's changing course, untrimm'd;",
+          "attributes": {
+            "theme": "The Transience of Natural Beauty",
+            "symbol": "summer's day",
+            "meaning": "The poem highlights the imperfections and impermanence of natural beauty and the passage of time, contrasting it with the beloved's more perfect and enduring qualities.",
+            "educational_note": "This theme underscores the fragility of earthly existence and sets up the poem's ultimate solution for eternal preservation, contributing to the overall meaning by emphasizing the beloved's unique and lasting beauty."
+          },
+          "position": {
+            "start": 81,
+            "end": 350
+          }
+        }
+      ],
+      "count": 2
+    },
+    "style_tone": {
+      "name": "문체와 어조 분석",
+      "extractions": [
+        {
+          "class": "style",
+          "text": "The overall poetic style of the sonnet",
+          "attributes": {
+            "technique": "Elevated diction, complex sentence structure, archaic language, iambic pentameter, personification",
+            "effect": "Creates a formal, timeless, and profound poetic atmosphere, enhancing the theme of eternal beauty and love",
+            "rhythm": "Consistent iambic pentameter, contributing to a stately and musical flow",
+            "educational_note": "The use of the Shakespearean sonnet form (14 lines, specific rhyme scheme, iambic pentameter) is central to the poem's classical and enduring appeal."
+          },
+          "position": {
+            "start": null,
+            "end": null
+          }
+        },
+        {
+          "class": "tone",
+          "text": "The speaker's attitude towards the beloved and the power of poetry",
+          "attributes": {
+            "tone": "Admiring, reverent, confident, celebratory, defiant (against time)",
+            "technique": "Direct address, rhetorical question, contrast (summer's transience vs. beloved's permanence), strong affirmations",
+            "emotion": "Deep affection, awe, conviction, hope, triumph",
+            "educational_note": "The tone evolves from a gentle comparison to a powerful declaration of immortality, reflecting the speaker's profound love and belief in art's ability to transcend time."
+          },
+          "position": {
+            "start": null,
+            "end": null
+          }
+        }
+      ],
+      "count": 2
+    },
+    "structure_form": {
+      "name": "구조와 형식 분석",
+      "extractions": [],
+      "count": 0,
+      "error": "Failed to parse content."
+    },
+    "character_development": {
+      "name": "인물 분석",
+      "extractions": [],
+      "count": 0,
+      "error": "Gemini API error: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'The model is overloaded. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  }
+}

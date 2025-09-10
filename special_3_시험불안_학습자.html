@@ -1,0 +1,198 @@
+<style>
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  text-decoration: underline;
+  text-decoration-color: #ff4444;
+  text-decoration-thickness: 3px;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+</style>
+<div class="lx-animated-wrapper lx-gif-optimized">
+  <div class="lx-attributes-panel">
+    <div class="lx-legend">Highlights Legend: <span class="lx-label" style="background-color:#D2E3FC;">학습특성_의심</span></div>
+    <div id="attributesContainer"></div>
+  </div>
+  <div class="lx-text-window" id="textWindow">
+
+        <span class="lx-highlight lx-current-highlight" data-idx="0" style="background-color:#D2E3FC;">평소에 연습할 때는 문제를 잘 푸는데 시험만 보면 머리가 하얘져요. 
+        시험 전날에는 잠도 안 와요. 시험장에 들어가면 심장이 빨리 뛰고 
+        손에 땀이 나요. 아는 문제도 틀리게 돼요. 시간이 부족하다고 생각하면 
+        더 긴장돼서 실수를 많이 해요. 모의고사 성적과 실제 시험 성적 차이가 너무 커요. 
+        부모님과 선생님 기대가 부담스러워요. 완벽하게 해야 한다는 생각 때문에 
+        더 스트레스받는 것 같아요.</span>
+
+  </div>
+  <div class="lx-controls">
+    <div class="lx-button-row">
+      <button class="lx-control-btn" onclick="playPause()">▶️ Play</button>
+      <button class="lx-control-btn" onclick="prevExtraction()">⏮ Previous</button>
+      <button class="lx-control-btn" onclick="nextExtraction()">⏭ Next</button>
+    </div>
+    <div class="lx-progress-container">
+      <input type="range" id="progressSlider" class="lx-progress-slider"
+             min="0" max="0" value="0"
+             onchange="jumpToExtraction(this.value)">
+    </div>
+    <div class="lx-status-text">
+      Entity <span id="entityInfo">1/1</span> |
+      Pos <span id="posInfo">[13-295]</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const extractions = [{"index": 0, "class": "\ud559\uc2b5\ud2b9\uc131_\uc758\uc2ec", "text": "\ud3c9\uc18c\uc5d0 \uc5f0\uc2b5\ud560 \ub54c\ub294 \ubb38\uc81c\ub97c \uc798 \ud478\ub294\ub370 \uc2dc\ud5d8\ub9cc \ubcf4\uba74 \uba38\ub9ac\uac00 \ud558\uc598\uc838\uc694. \uc2dc\ud5d8 \uc804\ub0a0\uc5d0\ub294 \uc7a0\ub3c4 \uc548 \uc640\uc694. \uc2dc\ud5d8\uc7a5\uc5d0 \ub4e4\uc5b4\uac00\uba74 \uc2ec\uc7a5\uc774 \ube68\ub9ac \ub6f0\uace0 \uc190\uc5d0 \ub540\uc774 \ub098\uc694. \uc544\ub294 \ubb38\uc81c\ub3c4 \ud2c0\ub9ac\uac8c \ub3fc\uc694. \uc2dc\uac04\uc774 \ubd80\uc871\ud558\ub2e4\uace0 \uc0dd\uac01\ud558\uba74 \ub354 \uae34\uc7a5\ub3fc\uc11c \uc2e4\uc218\ub97c \ub9ce\uc774 \ud574\uc694. \ubaa8\uc758\uace0\uc0ac \uc131\uc801\uacfc \uc2e4\uc81c \uc2dc\ud5d8 \uc131\uc801 \ucc28\uc774\uac00 \ub108\ubb34 \ucee4\uc694. \ubd80\ubaa8\ub2d8\uacfc \uc120\uc0dd\ub2d8 \uae30\ub300\uac00 \ubd80\ub2f4\uc2a4\ub7ec\uc6cc\uc694. \uc644\ubcbd\ud558\uac8c \ud574\uc57c \ud55c\ub2e4\ub294 \uc0dd\uac01 \ub54c\ubb38\uc5d0 \ub354 \uc2a4\ud2b8\ub808\uc2a4\ubc1b\ub294 \uac83 \uac19\uc544\uc694.", "color": "#D2E3FC", "startPos": 13, "endPos": 295, "beforeText": "\n            ", "extractionText": "\ud3c9\uc18c\uc5d0 \uc5f0\uc2b5\ud560 \ub54c\ub294 \ubb38\uc81c\ub97c \uc798 \ud478\ub294\ub370 \uc2dc\ud5d8\ub9cc \ubcf4\uba74 \uba38\ub9ac\uac00 \ud558\uc598\uc838\uc694. \n            \uc2dc\ud5d8 \uc804\ub0a0\uc5d0\ub294 \uc7a0\ub3c4 \uc548 \uc640\uc694. \uc2dc\ud5d8\uc7a5\uc5d0 \ub4e4\uc5b4\uac00\uba74 \uc2ec\uc7a5\uc774 \ube68\ub9ac \ub6f0\uace0 \n            \uc190\uc5d0 \ub540\uc774 \ub098\uc694. \uc544\ub294 \ubb38\uc81c\ub3c4 \ud2c0\ub9ac\uac8c \ub3fc\uc694. \uc2dc\uac04\uc774 \ubd80\uc871\ud558\ub2e4\uace0 \uc0dd\uac01\ud558\uba74 \n            \ub354 \uae34\uc7a5\ub3fc\uc11c \uc2e4\uc218\ub97c \ub9ce\uc774 \ud574\uc694. \ubaa8\uc758\uace0\uc0ac \uc131\uc801\uacfc \uc2e4\uc81c \uc2dc\ud5d8 \uc131\uc801 \ucc28\uc774\uac00 \ub108\ubb34 \ucee4\uc694. \n            \ubd80\ubaa8\ub2d8\uacfc \uc120\uc0dd\ub2d8 \uae30\ub300\uac00 \ubd80\ub2f4\uc2a4\ub7ec\uc6cc\uc694. \uc644\ubcbd\ud558\uac8c \ud574\uc57c \ud55c\ub2e4\ub294 \uc0dd\uac01 \ub54c\ubb38\uc5d0 \n            \ub354 \uc2a4\ud2b8\ub808\uc2a4\ubc1b\ub294 \uac83 \uac19\uc544\uc694.", "afterText": "\n            ", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\ud2b9\uc131_\uc758\uc2ec</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uc758\uc2ec\uc601\uc5ed</span>: <span class=\"lx-attr-value\">\uc2dc\ud5d8\ubd88\uc548</span>, <span class=\"lx-attr-key\">\uc99d\uc0c1</span>: <span class=\"lx-attr-value\">\uc2e0\uccb4\uc801 \uc99d\uc0c1(\uc2ec\uc7a5 \ubc15\ub3d9 \uc99d\uac00, \ubc1c\ud55c), \uc778\uc9c0\uc801 \uc99d\uc0c1(\uc0ac\uace0 \uc815\uc9c0, \uc624\ub2f5 \ubc1c\uc0dd), \uc815\uc11c\uc801 \uc99d\uc0c1(\uae34\uc7a5, \uc2a4\ud2b8\ub808\uc2a4, \ubd80\ub2f4\uac10), \uc218\uba74 \ubb38\uc81c</span>, <span class=\"lx-attr-key\">\uc804\ubb38\ud3c9\uac00</span>: <span class=\"lx-attr-value\">\ud544\uc694</span>, <span class=\"lx-attr-key\">\uae34\uae09\ub3c4</span>: <span class=\"lx-attr-value\">\ub192\uc74c</span>}</div>"}];
+    let currentIndex = 0;
+    let isPlaying = false;
+    let animationInterval = null;
+    let animationSpeed = 1.0;
+
+    function updateDisplay() {
+      const extraction = extractions[currentIndex];
+      if (!extraction) return;
+
+      document.getElementById('attributesContainer').innerHTML = extraction.attributesHtml;
+      document.getElementById('entityInfo').textContent = (currentIndex + 1) + '/' + extractions.length;
+      document.getElementById('posInfo').textContent = '[' + extraction.startPos + '-' + extraction.endPos + ']';
+      document.getElementById('progressSlider').value = currentIndex;
+
+      const playBtn = document.querySelector('.lx-control-btn');
+      if (playBtn) playBtn.textContent = isPlaying ? '⏸ Pause' : '▶️ Play';
+
+      const prevHighlight = document.querySelector('.lx-text-window .lx-current-highlight');
+      if (prevHighlight) prevHighlight.classList.remove('lx-current-highlight');
+      const currentSpan = document.querySelector('.lx-text-window span[data-idx="' + currentIndex + '"]');
+      if (currentSpan) {
+        currentSpan.classList.add('lx-current-highlight');
+        currentSpan.scrollIntoView({block: 'center', behavior: 'smooth'});
+      }
+    }
+
+    function nextExtraction() {
+      currentIndex = (currentIndex + 1) % extractions.length;
+      updateDisplay();
+    }
+
+    function prevExtraction() {
+      currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+      updateDisplay();
+    }
+
+    function jumpToExtraction(index) {
+      currentIndex = parseInt(index);
+      updateDisplay();
+    }
+
+    function playPause() {
+      if (isPlaying) {
+        clearInterval(animationInterval);
+        isPlaying = false;
+      } else {
+        animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+        isPlaying = true;
+      }
+      updateDisplay();
+    }
+
+    window.playPause = playPause;
+    window.nextExtraction = nextExtraction;
+    window.prevExtraction = prevExtraction;
+    window.jumpToExtraction = jumpToExtraction;
+
+    updateDisplay();
+  })();
+</script>

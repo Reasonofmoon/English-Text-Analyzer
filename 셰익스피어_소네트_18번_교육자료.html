@@ -1,0 +1,1049 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>셰익스피어 소네트 18번 - 문학 분석 교육 자료</title>
+    <style>
+        /* A4 인쇄 최적화 스타일 */
+        @page {
+            size: A4;
+            margin: 2cm 1.5cm;
+            @top-center {
+                content: "셰익스피어 소네트 18번 - 문학 분석";
+                font-size: 10pt;
+                color: #666;
+            }
+            @bottom-center {
+                content: "페이지 " counter(page);
+                font-size: 10pt;
+                color: #666;
+            }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.4;
+            color: #333;
+            background: white;
+        }
+        
+        /* 인쇄 시 배경색 제거 */
+        @media print {
+            body {
+                background: white !important;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+            
+            .avoid-break {
+                page-break-inside: avoid;
+            }
+        }
+        
+        /* 헤더 스타일 */
+        .document-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2c3e50;
+        }
+        
+        .document-title {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .document-subtitle {
+            font-size: 12pt;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        .document-info {
+            font-size: 10pt;
+            color: #95a5a6;
+        }
+        
+        /* 작품 정보 박스 */
+        .work-info {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .work-info h2 {
+            font-size: 14pt;
+            color: #495057;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 5px;
+        }
+        
+        .work-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 8px;
+            background: white;
+            border-radius: 3px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .stat-number {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #007bff;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 9pt;
+            color: #6c757d;
+        }
+        
+        /* 원문 텍스트 */
+        .original-text {
+            background: #fff;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 25px;
+            font-family: 'Times New Roman', serif;
+            font-size: 12pt;
+            line-height: 1.6;
+            page-break-inside: avoid;
+        }
+        
+        .original-text h3 {
+            font-size: 13pt;
+            color: #495057;
+            margin-bottom: 15px;
+            font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif;
+        }
+        
+        /* 분석 섹션 */
+        .analysis-section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px 5px 0 0;
+            font-size: 13pt;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-content {
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            padding: 20px;
+            background: #fafafa;
+        }
+        
+        /* 분석 항목 */
+        .analysis-item {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            padding: 15px;
+            page-break-inside: avoid;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .item-type {
+            background: #007bff;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 9pt;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .item-text {
+            font-style: italic;
+            color: #495057;
+            font-size: 11pt;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            border-radius: 0 3px 3px 0;
+        }
+        
+        .item-explanation {
+            color: #6c757d;
+            font-size: 10pt;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+        
+        .attributes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .attribute {
+            background: #e9ecef;
+            padding: 5px 8px;
+            border-radius: 3px;
+            font-size: 9pt;
+        }
+        
+        .attribute-key {
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        .attribute-value {
+            color: #6c757d;
+        }
+        
+        /* 교육적 노트 */
+        .educational-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 10pt;
+        }
+        
+        .educational-note::before {
+            content: "💡 교육 포인트: ";
+            font-weight: bold;
+            color: #856404;
+        }
+        
+        /* 요약 섹션 */
+        .summary-section {
+            background: #e8f5e8;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            page-break-inside: avoid;
+        }
+        
+        .summary-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #155724;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .summary-item {
+            background: white;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .summary-item h4 {
+            font-size: 11pt;
+            color: #155724;
+            margin-bottom: 8px;
+        }
+        
+        .summary-item ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .summary-item li {
+            font-size: 10pt;
+            color: #495057;
+            margin-bottom: 3px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .summary-item li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        /* 빈 상태 메시지 */
+        .empty-state {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border: 1px dashed #dee2e6;
+        }
+        
+        /* 페이지 구분 */
+        .page-break {
+            page-break-before: always;
+        }
+        
+        /* 인쇄 버튼 (화면에서만 표시) */
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11pt;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #0056b3;
+        }
+        
+        @media print {
+            .print-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">🖨️ 인쇄하기</button>
+    
+    <!-- 문서 헤더 -->
+    <div class="document-header">
+        <div class="document-title">셰익스피어 소네트 18번</div>
+        <div class="document-subtitle">종합 문학 분석 교육 자료</div>
+        <div class="document-info">
+            분석일: 2025년 09월 09일 | 
+            단어 수: 114개 | 
+            글자 수: 621자
+        </div>
+    </div>
+    
+    <!-- 작품 정보 -->
+    <div class="work-info avoid-break">
+        <h2>📖 작품 정보</h2>
+        <div class="work-stats">
+            <div class="stat-item">
+                <span class="stat-number">114</span>
+                <span class="stat-label">단어 수</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">6</span>
+                <span class="stat-label">분석 측면</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">18</span>
+                <span class="stat-label">발견된 기법</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 원문 텍스트 -->
+    <div class="original-text avoid-break">
+        <h3>📜 원문 텍스트</h3>
+        <div><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 1.</span>Shall I compare thee to a summer's day?<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 2.</span>Thou art more lovely and more temperate:<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 3.</span>Rough winds do shake the darling buds of May,<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 4.</span>And summer's lease hath all too short a date:<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 5.</span>Sometime too hot the eye of heaven shines,<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 6.</span>And often is his gold complexion dimm'd;<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 7.</span>And every fair from fair sometime declines,<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 8.</span>By chance or nature's changing course, untrimm'd;<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 9.</span>But thy eternal summer shall not fade,<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;">10.</span>Nor lose possession of that fair thou owest;<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;">11.</span>Nor shall Death brag thou wander'st in his shade,<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;">12.</span>When in eternal lines to time thou growest:<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;">13.</span>So long as men can breathe or eyes can see,<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;">14.</span>So long lives this, and this gives life to thee.</div>
+    </div>
+
+    <div class="analysis-section page-break">
+        <div class="section-header">
+            <span>🎭</span>
+            <span>수사법 분석 (10개 발견)</span>
+        </div>
+        <div class="section-content">
+
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">simile</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#1</span>
+                </div>
+                
+                <div class="item-text">"Shall I compare thee to a summer's day?"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">유형:</span>
+                        <span class="attribute-value">simile</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">비교:</span>
+                        <span class="attribute-value">beloved = summer's day</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">감정:</span>
+                        <span class="attribute-value">admiration_inquiry</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        연인을 여름날에 비유하는 질문으로 시작하여, 이후 연인의 우월성을 부각합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">metaphor</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#2</span>
+                </div>
+                
+                <div class="item-text">"summer's lease"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">유형:</span>
+                        <span class="attribute-value">metaphor</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">비교:</span>
+                        <span class="attribute-value">summer = leased property</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">의미:</span>
+                        <span class="attribute-value">summer is temporary and fleeting</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">emphasizes the transient nature of natural beauty and time</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        시간의 덧없음을 부동산 임대 계약에 비유하여 표현합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">characterization</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#3</span>
+                </div>
+                
+                <div class="item-text">"Rough winds do shake the darling buds of May"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">방법:</span>
+                        <span class="attribute-value">indirect_characterization</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">특성:</span>
+                        <span class="attribute-value">fragility_delicacy</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">personification</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        꽃봉오리에 '사랑스러운'이라는 인간적 감정을 부여하여 연약함을 강조합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">tone</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#4</span>
+                </div>
+                
+                <div class="item-text">"And summer's lease hath all too short a date:"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">어조:</span>
+                        <span class="attribute-value">melancholy_reflective</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">personification_metaphor</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">감정:</span>
+                        <span class="attribute-value">sadness_resignation</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        여름을 임대 계약을 가진 존재로 의인화하여 시간의 유한성을 표현하며, 덧없음에 대한 성찰적 어조를 드러냅니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">metaphor</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#5</span>
+                </div>
+                
+                <div class="item-text">"the eye of heaven"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">유형:</span>
+                        <span class="attribute-value">metaphor</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">비교:</span>
+                        <span class="attribute-value">sun = eye</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">의미:</span>
+                        <span class="attribute-value">the sun as a watchful, powerful entity</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">elevates the sun to a divine or sentient observer</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        태양을 하늘의 눈으로 비유하여 신성함과 감시의 의미를 부여합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">characterization</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#6</span>
+                </div>
+                
+                <div class="item-text">"And often is his gold complexion dimm'd;"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">방법:</span>
+                        <span class="attribute-value">indirect_characterization</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">특성:</span>
+                        <span class="attribute-value">imperfection_vulnerability</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">personification</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        태양에 인간의 얼굴색과 성별을 부여하여 생동감과 유한성을 표현합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">metaphor</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#7</span>
+                </div>
+                
+                <div class="item-text">"thy eternal summer"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">유형:</span>
+                        <span class="attribute-value">metaphor</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">비교:</span>
+                        <span class="attribute-value">beloved's enduring beauty/youth = eternal summer</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">의미:</span>
+                        <span class="attribute-value">the beloved's beauty is everlasting, unlike natural summer</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">highlights the beloved's superior and immortal beauty</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        연인의 영원한 아름다움을 영원한 여름에 비유하여 불멸성을 강조합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">characterization</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#8</span>
+                </div>
+                
+                <div class="item-text">"Nor shall Death brag thou wander'st in his shade"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">방법:</span>
+                        <span class="attribute-value">indirect_characterization</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">특성:</span>
+                        <span class="attribute-value">boastfulness_dominance</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">personification</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        죽음을 의인화하여 오만하고 소유욕 강한 존재로 묘사, 시의 불멸성을 강조합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">metaphor</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#9</span>
+                </div>
+                
+                <div class="item-text">"eternal lines"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">유형:</span>
+                        <span class="attribute-value">metaphor</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">비교:</span>
+                        <span class="attribute-value">poem = eternal lines</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">의미:</span>
+                        <span class="attribute-value">the poem grants immortality</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">asserts the power of poetry to preserve beauty and memory</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        시 자체를 영원한 선에 비유하여 문학의 불멸성을 주장합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#10</span>
+                </div>
+                
+                <div class="item-text">"So long as men can breathe or eyes can see, So long lives this, and this gives life to thee."</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">repetition_hyperbole</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">emphasizes the poem's enduring power and the beloved's immortality</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">declarative_emphatic</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        반복과 과장법을 통해 시의 영원한 힘과 연인의 불멸성을 강조하며, 단호하고 확신에 찬 리듬을 형성합니다.
+                    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="analysis-section page-break">
+        <div class="section-header">
+            <span>🎵</span>
+            <span>음성 기법 분석 (4개 발견)</span>
+        </div>
+        <div class="section-content">
+
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#1</span>
+                </div>
+                
+                <div class="item-text">"fair from fair"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">alliteration</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Creates a smooth, flowing sound, emphasizing the transient nature of beauty.</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">smooth</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        같은 자음 'f'의 반복으로 부드러운 운율을 형성하며 아름다움의 덧없음을 강조합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#2</span>
+                </div>
+                
+                <div class="item-text">"day/May, temperate/date, shines/declines, dimm'd/untrimm'd, fade/shade, owest/growest, see/thee"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">rhyme_scheme (ABAB CDCD EFEF GG)</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Provides musicality, structure, and a sense of completeness. The final couplet offers a conclusive statement.</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">structured_musical</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        셰익스피어 소네트의 전형적인 각운 패턴으로 음악성을 부여하고 시의 구조적 안정감을 높입니다. 마지막 연은 결론적인 메시지를 전달합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#3</span>
+                </div>
+                
+                <div class="item-text">"Shall I compare thee to a summer's day?"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">iambic_pentameter</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Creates a natural, conversational flow while maintaining a formal tone, contributing to the poem's contemplative and enduring nature.</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">steady_conversational</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        약강 5보격의 규칙적인 리듬으로 자연스러운 대화체와 격식 있는 분위기를 동시에 형성하며, 시의 사색적이고 영원한 특성을 부각합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#4</span>
+                </div>
+                
+                <div class="item-text">"So long as men can breathe or eyes can see, So long lives this, and this gives life to thee."</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">anaphora (repetition of 'So long')</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Emphasizes the enduring quality of the beloved's beauty and the poem's power to immortalize it, creating a sense of solemnity and certainty.</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">emphatic_solemn</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        'So long'의 반복을 통해 사랑하는 이의 아름다움과 시의 불멸화 능력을 강조하며, 엄숙하고 확고한 느낌을 줍니다.
+                    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="analysis-section page-break">
+        <div class="section-header">
+            <span>🔮</span>
+            <span>주제와 상징 분석 (2개 발견)</span>
+        </div>
+        <div class="section-content">
+
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">theme</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#1</span>
+                </div>
+                
+                <div class="item-text">"But thy eternal summer shall not fade, Nor lose possession of that fair thou owest; Nor shall Death brag thou wander'st in his shade, When in eternal lines to time thou growest: So long as men can breathe or eyes can see, So long lives this, and this gives life to thee."</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">주제:</span>
+                        <span class="attribute-value">Immortality through Art</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">상징:</span>
+                        <span class="attribute-value">eternal lines (of the poem)</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">의미:</span>
+                        <span class="attribute-value">The poem asserts that the beloved's beauty and essence will be preserved forever, transcending the decay of time and death, through the enduring power of the verse itself.</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        This is a central theme in many of Shakespeare's sonnets, where poetry is presented as a means to defy mortality and immortalize the subject, contributing to the overall meaning by elevating the power of art.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">theme</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#2</span>
+                </div>
+                
+                <div class="item-text">"Rough winds do shake the darling buds of May, And summer's lease hath all too short a date: Sometime too hot the eye of heaven shines, And often is his gold complexion dimm'd; And every fair from fair sometime declines, By chance or nature's changing course, untrimm'd;"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">주제:</span>
+                        <span class="attribute-value">The Transience of Natural Beauty</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">상징:</span>
+                        <span class="attribute-value">summer's day</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">의미:</span>
+                        <span class="attribute-value">The poem highlights the imperfections and impermanence of natural beauty and the passage of time, contrasting it with the beloved's more perfect and enduring qualities.</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        This theme underscores the fragility of earthly existence and sets up the poem's ultimate solution for eternal preservation, contributing to the overall meaning by emphasizing the beloved's unique and lasting beauty.
+                    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="analysis-section page-break">
+        <div class="section-header">
+            <span>✍️</span>
+            <span>문체와 어조 분석 (2개 발견)</span>
+        </div>
+        <div class="section-content">
+
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#1</span>
+                </div>
+                
+                <div class="item-text">"The overall poetic style of the sonnet"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">Elevated diction, complex sentence structure, archaic language, iambic pentameter, personification</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Creates a formal, timeless, and profound poetic atmosphere, enhancing the theme of eternal beauty and love</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">Consistent iambic pentameter, contributing to a stately and musical flow</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        The use of the Shakespearean sonnet form (14 lines, specific rhyme scheme, iambic pentameter) is central to the poem's classical and enduring appeal.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">tone</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#2</span>
+                </div>
+                
+                <div class="item-text">"The speaker's attitude towards the beloved and the power of poetry"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">어조:</span>
+                        <span class="attribute-value">Admiring, reverent, confident, celebratory, defiant (against time)</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">Direct address, rhetorical question, contrast (summer's transience vs. beloved's permanence), strong affirmations</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">감정:</span>
+                        <span class="attribute-value">Deep affection, awe, conviction, hope, triumph</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        The tone evolves from a gentle comparison to a powerful declaration of immortality, reflecting the speaker's profound love and belief in art's ability to transcend time.
+                    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="analysis-section">
+        <div class="section-header">
+            <span>📝</span>
+            <span>구조와 형식 분석</span>
+        </div>
+        <div class="section-content">
+            <div class="empty-state">
+                이 측면에서는 특별한 문학적 기법이 발견되지 않았습니다.<br>
+                <small>더 긴 텍스트나 다른 장르에서는 다양한 기법을 발견할 수 있습니다.</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="analysis-section">
+        <div class="section-header">
+            <span>📝</span>
+            <span>인물 분석</span>
+        </div>
+        <div class="section-content">
+            <div class="empty-state">
+                이 측면에서는 특별한 문학적 기법이 발견되지 않았습니다.<br>
+                <small>더 긴 텍스트나 다른 장르에서는 다양한 기법을 발견할 수 있습니다.</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="summary-section page-break">
+        <div class="summary-title">📊 종합 분석 요약</div>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <h4>🎯 주요 발견사항</h4>
+                <ul>
+                    <li>총 18개의 문학적 기법 발견</li>
+                    <li>4개 분석 측면에서 특징 확인</li>
+<li>가장 빈번한 기법: style (6회)</li>
+                </ul>
+            </div>
+            
+            <div class="summary-item">
+                <h4>📚 교육적 활용 방안</h4>
+                <ul>
+                    <li>수사법 학습을 위한 실제 예시 자료</li>
+                    <li>문학적 기법의 효과 분석 연습</li>
+                    <li>창작 활동 시 참고 자료</li>
+                    <li>문학 작품 감상 능력 향상</li>
+                </ul>
+            </div>
+
+            <div class="summary-item">
+                <h4>🔍 수사법 분석</h4>
+                <ul>
+                    <li>10개 기법 발견</li>
+<li>style</li><li>metaphor</li><li>characterization</li><li>외 2개 더</li></ul></div>
+            <div class="summary-item">
+                <h4>🔍 음성 기법 분석</h4>
+                <ul>
+                    <li>4개 기법 발견</li>
+<li>style</li></ul></div>
+            <div class="summary-item">
+                <h4>🔍 주제와 상징 분석</h4>
+                <ul>
+                    <li>2개 기법 발견</li>
+<li>theme</li></ul></div>
+            <div class="summary-item">
+                <h4>🔍 문체와 어조 분석</h4>
+                <ul>
+                    <li>2개 기법 발견</li>
+<li>style</li><li>tone</li></ul></div>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 5px; border: 1px solid #c3e6cb;">
+            <h4 style="color: #155724; margin-bottom: 10px;">💡 교사용 지도 팁</h4>
+            <ul style="font-size: 10pt; color: #495057; line-height: 1.6;">
+                <li>각 기법의 예시를 학생들과 함께 찾아보며 이해도를 높이세요</li>
+                <li>비슷한 기법을 사용한 다른 작품과 비교 분석해보세요</li>
+                <li>학생들이 직접 해당 기법을 사용한 문장을 만들어보도록 지도하세요</li>
+                <li>문학적 기법이 작품 전체의 주제와 어떻게 연결되는지 토론해보세요</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // 인쇄 최적화 스크립트
+        window.addEventListener('beforeprint', function() {
+            document.body.classList.add('printing');
+        });
+        
+        window.addEventListener('afterprint', function() {
+            document.body.classList.remove('printing');
+        });
+        
+        // 페이지 로드 시 인쇄 미리보기 최적화
+        document.addEventListener('DOMContentLoaded', function() {
+            // 긴 텍스트 항목에 페이지 브레이크 방지 클래스 추가
+            const items = document.querySelectorAll('.analysis-item');
+            items.forEach(item => {
+                if (item.offsetHeight > 200) {
+                    item.classList.add('avoid-break');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<style>
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  border-bottom: 4px solid #ff4444;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+</style>
+<div class="lx-animated-wrapper lx-gif-optimized">
+  <div class="lx-attributes-panel">
+    <div class="lx-legend">Highlights Legend: <span class="lx-label" style="background-color:#D2E3FC;">긍정반응</span> <span class="lx-label" style="background-color:#C8E6C9;">어려운부분</span> <span class="lx-label" style="background-color:#FEF0C3;">학습개념</span> <span class="lx-label" style="background-color:#F9DEDC;">학습방법</span></div>
+    <div id="attributesContainer"></div>
+  </div>
+  <div class="lx-text-window" id="textWindow">
+
+오늘 물리학 수업에서 <span class="lx-highlight lx-current-highlight" data-idx="0" style="background-color:#F9DEDC;">뉴턴의 운동 법칙을</span> 배웠습니다. 
+첫 번째 <span class="lx-highlight" data-idx="1" style="background-color:#D2E3FC;">법칙인 <span class="lx-highlight" data-idx="2" style="background-color:#FEF0C3;">관성의 법칙은 이해하기</span> 쉬웠어요. 
+정지한 물체는 계속 정지하고, 움직이는 물체는 계속 움직인다는 것이죠.
+
+두 번째 법칙</span> <span class="lx-highlight" data-idx="3" style="background-color:#FEF0C3;">F=ma</span>는 조금 복잡했습니다. 
+힘과 가속도의 관계를 수식으로 표현한 건데, 
+<span class="lx-highlight" data-idx="4" style="background-color:#F9DEDC;">실생활 예시를 들어주셔서</span> 이해할 수 있었어요.
+
+세 번째 법칙인 <span class="lx-highlight" data-idx="5" style="background-color:#FEF0C3;">작용-반작용의 법칙도 흥미로웠습니다. 
+걸을 때 땅을 밀면 땅도 나를 미는 것처럼, 
+모든 작용에는 반작용이 있다는 게 신기했어요.
+
+실험 시간에는 직접 <span class="lx-highlight" data-idx="6" style="background-color:#F9DEDC;">물체를 굴려보면서 
+마찰력의 영향도</span> 관찰했습니다. 
+<span class="lx-highlight" data-idx="7" style="background-color:#D2E3FC;">이론과 실제가 어떻게 연결되는지 알 수 있어서</span> 좋았어요.
+
+하지만 <span class="lx-highlight" data-idx="8" style="background-color:#C8E6C9;">수식 계산 부분은 아직</span> 어려워요. 
+특히 <span class="lx-highlight" data-idx="9" style="background-color:#C8E6C9;">복잡한 문제에서 어떤 공식을 써야 할지</span> 헷갈립니다.
+더 많은 연습이 필요할 것 같아요.
+
+오늘 물리학 수업에서 뉴턴의 운동 법칙을 배웠습니다. 
+첫 번째 법칙인 관성의 법칙은 이해하기 쉬웠어요. 
+정지한 물체는 계속 정지하고, 움직이는 물체는 계속 움직인다는 것이죠.
+
+두 번째 법칙</span> F=ma는 조금 복잡했습니다. 
+힘과 가속도의 관계를 수식으로 표현한 건데, 
+실생활 예시를 들어주셔서 이해할 수 있었어요.
+
+세 번째 법칙인 작용-반작용의 법칙도 흥미로웠습니다. 
+걸을 때 땅을 밀면 땅도 나를 미는 것처럼, 
+모든 작용에는 반작용이 있다는 게 신기했어요.
+
+<span class="lx-highlight" data-idx="10" style="background-color:#F9DEDC;">실험</span> 시간에는 직접 물체를 굴려보면서 
+<span class="lx-highlight" data-idx="11" style="background-color:#FEF0C3;">마찰력의</span> 영향도 관찰했습니다. 
+<span class="lx-highlight" data-idx="12" style="background-color:#D2E3FC;">이론과 실제가 어떻게 연결되는지 알 수 있어서</span> 좋았어요.
+
+하지만 <span class="lx-highlight" data-idx="13" style="background-color:#C8E6C9;">수식 계산</span> 부분은 아직 어려워요. 
+특히 <span class="lx-highlight" data-idx="14" style="background-color:#C8E6C9;">복잡한 문제에서 어떤 공식을 써야 할지</span> 헷갈립니다.
+더 많은 연습이 필요할 것 같아요.
+
+오늘 물리학 수업에서 뉴턴의 운동 법칙을 배웠습니다. 
+첫 번째 <span class="lx-highlight" data-idx="15" style="background-color:#D2E3FC;">법칙인 <span class="lx-highlight" data-idx="16" style="background-color:#FEF0C3;">관성의 법칙은 이해하기</span> 쉬웠어요. 
+정지한 물체는 계속 정지하고, 움직이는 물체는 계속 움직인다는 것이죠.
+
+두 번째 법칙</span> <span class="lx-highlight" data-idx="17" style="background-color:#FEF0C3;">F=ma</span>는 조금 복잡했습니다. 
+힘과 가속도의 관계를 수식으로 표현한 건데, 
+<span class="lx-highlight" data-idx="18" style="background-color:#F9DEDC;">실생활 예시를 들어주셔서</span> 이해할 수 있었어요.
+
+세 번째 법칙인 작용-반작용의 법칙도 흥미로웠습니다. 
+걸을 때 땅을 밀면 땅도 나를 미는 <span class="lx-highlight" data-idx="19" style="background-color:#D2E3FC;">것처럼, 
+모든 작용에는 반작용이 있다는 게</span> 신기했어요.
+
+실험 시간에는 직접 물체를 굴려보면서 
+마찰력의 영향도 관찰했습니다. 
+이론과 실제가 어떻게 연결되는지 알 수 있어서 좋았어요.
+
+하지만 수식 계산 부분은 아직 어려워요. 
+특히 복잡한 문제에서 어떤 공식을 써야 할지 헷갈립니다.
+더 많은 연습이 필요할 것 같아요.
+
+  </div>
+  <div class="lx-controls">
+    <div class="lx-button-row">
+      <button class="lx-control-btn" onclick="playPause()">▶️ Play</button>
+      <button class="lx-control-btn" onclick="prevExtraction()">⏮ Previous</button>
+      <button class="lx-control-btn" onclick="nextExtraction()">⏭ Next</button>
+    </div>
+    <div class="lx-progress-container">
+      <input type="range" id="progressSlider" class="lx-progress-slider"
+             min="0" max="19" value="0"
+             onchange="jumpToExtraction(this.value)">
+    </div>
+    <div class="lx-status-text">
+      Entity <span id="entityInfo">1/20</span> |
+      Pos <span id="posInfo">[49-129]</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const extractions = [{"index": 0, "class": "\ud559\uc2b5\ubc29\ubc95", "text": "\ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4", "color": "#F9DEDC", "startPos": 17, "endPos": 27, "beforeText": "\n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c ", "extractionText": "\ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744", "afterText": " \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n    \n    \ub450 \ubc88\uc9f8 \ubc95\uce59 F=ma\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, ", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\ubc29\ubc95</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uc720\ud615</span>: <span class=\"lx-attr-value\">\uc774\ub860</span>, <span class=\"lx-attr-key\">\ud6a8\uacfc</span>: <span class=\"lx-attr-value\">\uac1c\ub150 \uc774\ud574</span>}</div>"}, {"index": 1, "class": "\uae0d\uc815\ubc18\uc751", "text": "\uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694", "color": "#D2E3FC", "startPos": 45, "endPos": 61, "beforeText": "\n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 ", "extractionText": "\ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30", "afterText": " \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n    \n    \ub450 \ubc88\uc9f8 \ubc95\uce59 F=ma\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    \uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n   ", "attributesHtml": "<div><strong>class:</strong> \uae0d\uc815\ubc18\uc751</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uac10\uc815</span>: <span class=\"lx-attr-value\">\ub9cc\uc871</span>, <span class=\"lx-attr-key\">\uc694\uc18c</span>: <span class=\"lx-attr-value\">\uc26c\uc6b4 \uc774\ud574</span>}</div>"}, {"index": 2, "class": "\ud559\uc2b5\uac1c\ub150", "text": "\uad00\uc131\uc758 \ubc95\uce59", "color": "#FEF0C3", "startPos": 49, "endPos": 129, "beforeText": "\n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 ", "extractionText": "\uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n    \n    \ub450 \ubc88\uc9f8 \ubc95\uce59", "afterText": " F=ma\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    \uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n ", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\uac1c\ub150</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uacfc\ubaa9</span>: <span class=\"lx-attr-value\">\ubb3c\ub9ac\ud559</span>, <span class=\"lx-attr-key\">\uc774\ud574\ub3c4</span>: <span class=\"lx-attr-value\">\ub192\uc74c</span>}</div>"}, {"index": 3, "class": "\ud559\uc2b5\uac1c\ub150", "text": "F=ma", "color": "#FEF0C3", "startPos": 130, "endPos": 134, "beforeText": "\n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n    \n    \ub450 \ubc88\uc9f8 \ubc95\uce59 ", "extractionText": "F=ma", "afterText": "\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    \uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\uac1c\ub150</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uacfc\ubaa9</span>: <span class=\"lx-attr-value\">\ubb3c\ub9ac\ud559</span>, <span class=\"lx-attr-key\">\uc774\ud574\ub3c4</span>: <span class=\"lx-attr-value\">\uc911\uac04</span>}</div>"}, {"index": 4, "class": "\ud559\uc2b5\ubc29\ubc95", "text": "\uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c", "color": "#F9DEDC", "startPos": 182, "endPos": 195, "beforeText": "\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n    \n    \ub450 \ubc88\uc9f8 \ubc95\uce59 F=ma\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    ", "extractionText": "\uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c", "afterText": " \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\ubc29\ubc95</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uc720\ud615</span>: <span class=\"lx-attr-value\">\uc774\ub860(\uc608\uc2dc)</span>, <span class=\"lx-attr-key\">\ud6a8\uacfc</span>: <span class=\"lx-attr-value\">\uc774\ud574\ub3c4 \ud5a5\uc0c1</span>}</div>"}, {"index": 5, "class": "\ud559\uc2b5\uac1c\ub150", "text": "\uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59", "color": "#FEF0C3", "startPos": 226, "endPos": 623, "beforeText": " \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n    \n    \ub450 \ubc88\uc9f8 \ubc95\uce59 F=ma\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    \uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 ", "extractionText": "\uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30\ub825\uc758 \uc601\ud5a5\ub3c4 \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4. \n    \uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc \uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 \ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n    \ub354 \ub9ce\uc740 \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n    \n    \ub450 \ubc88\uc9f8 \ubc95\uce59", "afterText": " F=ma\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    \uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n ", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\uac1c\ub150</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uacfc\ubaa9</span>: <span class=\"lx-attr-value\">\ubb3c\ub9ac\ud559</span>, <span class=\"lx-attr-key\">\uc774\ud574\ub3c4</span>: <span class=\"lx-attr-value\">\ub192\uc74c</span>}</div>"}, {"index": 6, "class": "\ud559\uc2b5\ubc29\ubc95", "text": "\ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \ub9c8\ucc30\ub825\uc758 \uc601\ud5a5\ub3c4 \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4", "color": "#F9DEDC", "startPos": 328, "endPos": 351, "beforeText": "    \uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 ", "extractionText": "\ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30\ub825\uc758 \uc601\ud5a5\ub3c4", "afterText": " \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4. \n    \uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc \uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 \ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n    \ub354 \ub9ce\uc740 \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n    \uc624\ub298", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\ubc29\ubc95</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uc720\ud615</span>: <span class=\"lx-attr-value\">\uc2e4\ud5d8</span>, <span class=\"lx-attr-key\">\ud6a8\uacfc</span>: <span class=\"lx-attr-value\">\uc774\ub860-\uc2e4\uc81c \uc5f0\uacb0</span>}</div>"}, {"index": 7, "class": "\uae0d\uc815\ubc18\uc751", "text": "\uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c \uc88b\uc558\uc5b4\uc694", "color": "#D2E3FC", "startPos": 365, "endPos": 390, "beforeText": "  \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30\ub825\uc758 \uc601\ud5a5\ub3c4 \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4. \n    ", "extractionText": "\uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c", "afterText": " \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc \uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 \ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n    \ub354 \ub9ce\uc740 \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95", "attributesHtml": "<div><strong>class:</strong> \uae0d\uc815\ubc18\uc751</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uac10\uc815</span>: <span class=\"lx-attr-value\">\ub9cc\uc871</span>, <span class=\"lx-attr-key\">\uc694\uc18c</span>: <span class=\"lx-attr-value\">\uc2e4\uc6a9\uc801 \uc774\ud574</span>}</div>"}, {"index": 8, "class": "\uc5b4\ub824\uc6b4\ubd80\ubd84", "text": "\uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694", "color": "#C8E6C9", "startPos": 410, "endPos": 422, "beforeText": "\ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30\ub825\uc758 \uc601\ud5a5\ub3c4 \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4. \n    \uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc ", "extractionText": "\uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1", "afterText": " \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 \ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n    \ub354 \ub9ce\uc740 \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c", "attributesHtml": "<div><strong>class:</strong> \uc5b4\ub824\uc6b4\ubd80\ubd84</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uc720\ud615</span>: <span class=\"lx-attr-value\">\uacc4\uc0b0</span>, <span class=\"lx-attr-key\">\ub09c\uc774\ub3c4</span>: <span class=\"lx-attr-value\">\ub192\uc74c</span>}</div>"}, {"index": 9, "class": "\uc5b4\ub824\uc6b4\ubd80\ubd84", "text": "\ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4", "color": "#C8E6C9", "startPos": 437, "endPos": 458, "beforeText": "\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30\ub825\uc758 \uc601\ud5a5\ub3c4 \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4. \n    \uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc \uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 ", "extractionText": "\ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0", "afterText": " \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n    \ub354 \ub9ce\uc740 \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n ", "attributesHtml": "<div><strong>class:</strong> \uc5b4\ub824\uc6b4\ubd80\ubd84</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uc720\ud615</span>: <span class=\"lx-attr-value\">\ubb38\uc81c \ud574\uacb0</span>, <span class=\"lx-attr-key\">\ub09c\uc774\ub3c4</span>: <span class=\"lx-attr-value\">\ub192\uc74c</span>}</div>"}, {"index": 10, "class": "\ud559\uc2b5\ubc29\ubc95", "text": "\uc2e4\ud5d8", "color": "#F9DEDC", "startPos": 811, "endPos": 813, "beforeText": "\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    \uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    ", "extractionText": "\uc2e4\ud5d8", "afterText": " \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30\ub825\uc758 \uc601\ud5a5\ub3c4 \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4. \n    \uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc \uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 \ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n   ", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\ubc29\ubc95</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uc720\ud615</span>: <span class=\"lx-attr-value\">\uc2e4\ud5d8</span>, <span class=\"lx-attr-key\">\ud6a8\uacfc</span>: <span class=\"lx-attr-value\">\uc774\ub860-\uc2e4\uc81c \uc5f0\uacb0</span>}</div>"}, {"index": 11, "class": "\ud559\uc2b5\uac1c\ub150", "text": "\ub9c8\ucc30\ub825\uc758 \uc601\ud5a5", "color": "#FEF0C3", "startPos": 837, "endPos": 841, "beforeText": "\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    ", "extractionText": "\ub9c8\ucc30\ub825\uc758", "afterText": " \uc601\ud5a5\ub3c4 \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4. \n    \uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc \uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 \ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n    \ub354 \ub9ce\uc740 \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n  ", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\uac1c\ub150</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uacfc\ubaa9</span>: <span class=\"lx-attr-value\">\ubb3c\ub9ac\ud559</span>, <span class=\"lx-attr-key\">\uc774\ud574\ub3c4</span>: <span class=\"lx-attr-value\">\ub192\uc74c</span>}</div>"}, {"index": 12, "class": "\uae0d\uc815\ubc18\uc751", "text": "\uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c \uc88b\uc558\uc5b4\uc694", "color": "#D2E3FC", "startPos": 859, "endPos": 884, "beforeText": "  \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30\ub825\uc758 \uc601\ud5a5\ub3c4 \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4. \n    ", "extractionText": "\uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c", "afterText": " \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc \uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 \ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n    \ub354 \ub9ce\uc740 \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95", "attributesHtml": "<div><strong>class:</strong> \uae0d\uc815\ubc18\uc751</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uac10\uc815</span>: <span class=\"lx-attr-value\">\ub9cc\uc871</span>, <span class=\"lx-attr-key\">\uc694\uc18c</span>: <span class=\"lx-attr-value\">\uc774\ud574 \uc99d\uc9c4</span>}</div>"}, {"index": 13, "class": "\uc5b4\ub824\uc6b4\ubd80\ubd84", "text": "\uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84", "color": "#C8E6C9", "startPos": 904, "endPos": 909, "beforeText": "\ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30\ub825\uc758 \uc601\ud5a5\ub3c4 \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4. \n    \uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc ", "extractionText": "\uc218\uc2dd \uacc4\uc0b0", "afterText": " \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 \ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n    \ub354 \ub9ce\uc740 \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n  ", "attributesHtml": "<div><strong>class:</strong> \uc5b4\ub824\uc6b4\ubd80\ubd84</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uc720\ud615</span>: <span class=\"lx-attr-value\">\uacc4\uc0b0</span>, <span class=\"lx-attr-key\">\ub09c\uc774\ub3c4</span>: <span class=\"lx-attr-value\">\ub192\uc74c</span>}</div>"}, {"index": 14, "class": "\uc5b4\ub824\uc6b4\ubd80\ubd84", "text": "\ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4", "color": "#C8E6C9", "startPos": 931, "endPos": 952, "beforeText": "\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30\ub825\uc758 \uc601\ud5a5\ub3c4 \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4. \n    \uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc \uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 ", "extractionText": "\ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0", "afterText": " \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n    \ub354 \ub9ce\uc740 \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n ", "attributesHtml": "<div><strong>class:</strong> \uc5b4\ub824\uc6b4\ubd80\ubd84</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uc720\ud615</span>: <span class=\"lx-attr-value\">\ubb38\uc81c \ud574\uacb0</span>, <span class=\"lx-attr-key\">\ub09c\uc774\ub3c4</span>: <span class=\"lx-attr-value\">\ub192\uc74c</span>}</div>"}, {"index": 15, "class": "\uae0d\uc815\ubc18\uc751", "text": "\uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694", "color": "#D2E3FC", "startPos": 1033, "endPos": 1049, "beforeText": "\uc11c \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc \uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 \ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n    \ub354 \ub9ce\uc740 \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 ", "extractionText": "\ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30", "afterText": " \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n    \n    \ub450 \ubc88\uc9f8 \ubc95\uce59 F=ma\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    \uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n   ", "attributesHtml": "<div><strong>class:</strong> \uae0d\uc815\ubc18\uc751</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uac10\uc815</span>: <span class=\"lx-attr-value\">\uae0d\uc815</span>, <span class=\"lx-attr-key\">\uc694\uc18c</span>: <span class=\"lx-attr-value\">\uc26c\uc6b4 \uac1c\ub150</span>}</div>"}, {"index": 16, "class": "\ud559\uc2b5\uac1c\ub150", "text": "\uad00\uc131\uc758 \ubc95\uce59", "color": "#FEF0C3", "startPos": 1037, "endPos": 1117, "beforeText": "\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc \uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 \ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5\uc2dd\uc744 \uc368\uc57c \ud560\uc9c0 \ud5f7\uac08\ub9bd\ub2c8\ub2e4.\n    \ub354 \ub9ce\uc740 \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 ", "extractionText": "\uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n    \n    \ub450 \ubc88\uc9f8 \ubc95\uce59", "afterText": " F=ma\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    \uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n ", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\uac1c\ub150</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uacfc\ubaa9</span>: <span class=\"lx-attr-value\">\ubb3c\ub9ac\ud559</span>, <span class=\"lx-attr-key\">\uc774\ud574\ub3c4</span>: <span class=\"lx-attr-value\">\uc26c\uc6c0</span>}</div>"}, {"index": 17, "class": "\ud559\uc2b5\uac1c\ub150", "text": "F=ma", "color": "#FEF0C3", "startPos": 1118, "endPos": 1122, "beforeText": " \uc5f0\uc2b5\uc774 \ud544\uc694\ud560 \uac83 \uac19\uc544\uc694.\n    \n    \uc624\ub298 \ubb3c\ub9ac\ud559 \uc218\uc5c5\uc5d0\uc11c \ub274\ud134\uc758 \uc6b4\ub3d9 \ubc95\uce59\uc744 \ubc30\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n    \n    \ub450 \ubc88\uc9f8 \ubc95\uce59 ", "extractionText": "F=ma", "afterText": "\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    \uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\uac1c\ub150</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uacfc\ubaa9</span>: <span class=\"lx-attr-value\">\ubb3c\ub9ac\ud559</span>, <span class=\"lx-attr-key\">\uc774\ud574\ub3c4</span>: <span class=\"lx-attr-value\">\uc911\uac04</span>}</div>"}, {"index": 18, "class": "\ud559\uc2b5\ubc29\ubc95", "text": "\uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c", "color": "#F9DEDC", "startPos": 1170, "endPos": 1183, "beforeText": "\ub2e4. \n    \uccab \ubc88\uc9f8 \ubc95\uce59\uc778 \uad00\uc131\uc758 \ubc95\uce59\uc740 \uc774\ud574\ud558\uae30 \uc26c\uc6e0\uc5b4\uc694. \n    \uc815\uc9c0\ud55c \ubb3c\uccb4\ub294 \uacc4\uc18d \uc815\uc9c0\ud558\uace0, \uc6c0\uc9c1\uc774\ub294 \ubb3c\uccb4\ub294 \uacc4\uc18d \uc6c0\uc9c1\uc778\ub2e4\ub294 \uac83\uc774\uc8e0.\n    \n    \ub450 \ubc88\uc9f8 \ubc95\uce59 F=ma\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    ", "extractionText": "\uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c", "afterText": " \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 \uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30", "attributesHtml": "<div><strong>class:</strong> \ud559\uc2b5\ubc29\ubc95</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uc720\ud615</span>: <span class=\"lx-attr-value\">\uc608\uc2dc</span>, <span class=\"lx-attr-key\">\ud6a8\uacfc</span>: <span class=\"lx-attr-value\">\uc774\ud574\ub3c4 \ud5a5\uc0c1</span>}</div>"}, {"index": 19, "class": "\uae0d\uc815\ubc18\uc751", "text": "\ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c \uc2e0\uae30\ud588\uc5b4\uc694", "color": "#D2E3FC", "startPos": 1260, "endPos": 1288, "beforeText": "\ub450 \ubc88\uc9f8 \ubc95\uce59 F=ma\ub294 \uc870\uae08 \ubcf5\uc7a1\ud588\uc2b5\ub2c8\ub2e4. \n    \ud798\uacfc \uac00\uc18d\ub3c4\uc758 \uad00\uacc4\ub97c \uc218\uc2dd\uc73c\ub85c \ud45c\ud604\ud55c \uac74\ub370, \n    \uc2e4\uc0dd\ud65c \uc608\uc2dc\ub97c \ub4e4\uc5b4\uc8fc\uc154\uc11c \uc774\ud574\ud560 \uc218 \uc788\uc5c8\uc5b4\uc694.\n    \n    \uc138 \ubc88\uc9f8 \ubc95\uce59\uc778 \uc791\uc6a9-\ubc18\uc791\uc6a9\uc758 \ubc95\uce59\ub3c4 \ud765\ubbf8\ub85c\uc6e0\uc2b5\ub2c8\ub2e4. \n    \uac78\uc744 \ub54c \ub545\uc744 \ubc00\uba74 \ub545\ub3c4 \ub098\ub97c \ubbf8\ub294 ", "extractionText": "\uac83\ucc98\ub7fc, \n    \ubaa8\ub4e0 \uc791\uc6a9\uc5d0\ub294 \ubc18\uc791\uc6a9\uc774 \uc788\ub2e4\ub294 \uac8c", "afterText": " \uc2e0\uae30\ud588\uc5b4\uc694.\n    \n    \uc2e4\ud5d8 \uc2dc\uac04\uc5d0\ub294 \uc9c1\uc811 \ubb3c\uccb4\ub97c \uad74\ub824\ubcf4\uba74\uc11c \n    \ub9c8\ucc30\ub825\uc758 \uc601\ud5a5\ub3c4 \uad00\ucc30\ud588\uc2b5\ub2c8\ub2e4. \n    \uc774\ub860\uacfc \uc2e4\uc81c\uac00 \uc5b4\ub5bb\uac8c \uc5f0\uacb0\ub418\ub294\uc9c0 \uc54c \uc218 \uc788\uc5b4\uc11c \uc88b\uc558\uc5b4\uc694.\n    \n    \ud558\uc9c0\ub9cc \uc218\uc2dd \uacc4\uc0b0 \ubd80\ubd84\uc740 \uc544\uc9c1 \uc5b4\ub824\uc6cc\uc694. \n    \ud2b9\ud788 \ubcf5\uc7a1\ud55c \ubb38\uc81c\uc5d0\uc11c \uc5b4\ub5a4 \uacf5", "attributesHtml": "<div><strong>class:</strong> \uae0d\uc815\ubc18\uc751</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uac10\uc815</span>: <span class=\"lx-attr-value\">\uc2e0\uae30\ud568</span>, <span class=\"lx-attr-key\">\uc694\uc18c</span>: <span class=\"lx-attr-value\">\uc6d0\ub9ac</span>}</div>"}];
+    let currentIndex = 0;
+    let isPlaying = false;
+    let animationInterval = null;
+    let animationSpeed = 1.0;
+
+    function updateDisplay() {
+      const extraction = extractions[currentIndex];
+      if (!extraction) return;
+
+      document.getElementById('attributesContainer').innerHTML = extraction.attributesHtml;
+      document.getElementById('entityInfo').textContent = (currentIndex + 1) + '/' + extractions.length;
+      document.getElementById('posInfo').textContent = '[' + extraction.startPos + '-' + extraction.endPos + ']';
+      document.getElementById('progressSlider').value = currentIndex;
+
+      const playBtn = document.querySelector('.lx-control-btn');
+      if (playBtn) playBtn.textContent = isPlaying ? '⏸ Pause' : '▶️ Play';
+
+      const prevHighlight = document.querySelector('.lx-text-window .lx-current-highlight');
+      if (prevHighlight) prevHighlight.classList.remove('lx-current-highlight');
+      const currentSpan = document.querySelector('.lx-text-window span[data-idx="' + currentIndex + '"]');
+      if (currentSpan) {
+        currentSpan.classList.add('lx-current-highlight');
+        currentSpan.scrollIntoView({block: 'center', behavior: 'smooth'});
+      }
+    }
+
+    function nextExtraction() {
+      currentIndex = (currentIndex + 1) % extractions.length;
+      updateDisplay();
+    }
+
+    function prevExtraction() {
+      currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+      updateDisplay();
+    }
+
+    function jumpToExtraction(index) {
+      currentIndex = parseInt(index);
+      updateDisplay();
+    }
+
+    function playPause() {
+      if (isPlaying) {
+        clearInterval(animationInterval);
+        isPlaying = false;
+      } else {
+        animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+        isPlaying = true;
+      }
+      updateDisplay();
+    }
+
+    window.playPause = playPause;
+    window.nextExtraction = nextExtraction;
+    window.prevExtraction = prevExtraction;
+    window.jumpToExtraction = jumpToExtraction;
+
+    updateDisplay();
+  })();
+</script>

@@ -1,0 +1,25 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+include requirements.txt
+include requirements-dev.txt
+
+recursive-include english_text_analyzer *.py
+recursive-include english_text_analyzer/templates *.html
+recursive-include english_text_analyzer/static *.css *.js
+recursive-include english_text_analyzer/config *.yaml *.json
+recursive-include english_text_analyzer/tests *.py
+
+exclude .gitignore
+exclude .github
+exclude docs
+exclude examples
+exclude scripts
+
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *.pyd
+global-exclude __pycache__
+global-exclude .pytest_cache
+global-exclude .coverage
+global-exclude htmlcov

@@ -1,0 +1,198 @@
+<style>
+.lx-highlight { position: relative; border-radius:3px; padding:1px 2px;}
+.lx-highlight .lx-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  background: #333;
+  color: #fff;
+  text-align: left;
+  border-radius: 4px;
+  padding: 6px 8px;
+  position: absolute;
+  z-index: 1000;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  max-width: 240px;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.lx-highlight:hover .lx-tooltip { visibility: visible; opacity:1; }
+.lx-animated-wrapper { max-width: 100%; font-family: Arial, sans-serif; }
+.lx-controls {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 8px;
+  padding: 12px; margin-bottom: 16px;
+}
+.lx-button-row {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 12px;
+}
+.lx-control-btn {
+  background: #4285f4; color: white; border: none; border-radius: 4px;
+  padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 500;
+  transition: background-color 0.2s;
+}
+.lx-control-btn:hover { background: #3367d6; }
+.lx-progress-container {
+  margin-bottom: 8px;
+}
+.lx-progress-slider {
+  width: 100%; margin: 0; appearance: none; height: 6px;
+  background: #ddd; border-radius: 3px; outline: none;
+}
+.lx-progress-slider::-webkit-slider-thumb {
+  appearance: none; width: 18px; height: 18px; background: #4285f4;
+  border-radius: 50%; cursor: pointer;
+}
+.lx-progress-slider::-moz-range-thumb {
+  width: 18px; height: 18px; background: #4285f4; border-radius: 50%;
+  cursor: pointer; border: none;
+}
+.lx-status-text {
+  text-align: center; font-size: 12px; color: #666; margin-top: 4px;
+}
+.lx-text-window {
+  font-family: monospace; white-space: pre-wrap; border: 1px solid #90caf9;
+  padding: 12px; max-height: 260px; overflow-y: auto; margin-bottom: 12px;
+  line-height: 1.6;
+}
+.lx-attributes-panel {
+  background: #fafafa; border: 1px solid #90caf9; border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; font-size: 13px;
+}
+.lx-current-highlight {
+  text-decoration: underline;
+  text-decoration-color: #ff4444;
+  text-decoration-thickness: 3px;
+  font-weight: bold;
+  animation: lx-pulse 1s ease-in-out;
+}
+@keyframes lx-pulse {
+  0% { text-decoration-color: #ff4444; }
+  50% { text-decoration-color: #ff0000; }
+  100% { text-decoration-color: #ff4444; }
+}
+.lx-legend {
+  font-size: 12px; margin-bottom: 8px;
+  padding-bottom: 8px; border-bottom: 1px solid #e0e0e0;
+}
+.lx-label {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 3px;
+  margin-right: 4px;
+  color: #000;
+}
+.lx-attr-key {
+  font-weight: 600;
+  color: #1565c0;
+  letter-spacing: 0.3px;
+}
+.lx-attr-value {
+  font-weight: 400;
+  opacity: 0.85;
+  letter-spacing: 0.2px;
+}
+
+/* Add optimizations with larger fonts and better readability for GIFs */
+.lx-gif-optimized .lx-text-window { font-size: 16px; line-height: 1.8; }
+.lx-gif-optimized .lx-attributes-panel { font-size: 15px; }
+.lx-gif-optimized .lx-current-highlight { text-decoration-thickness: 4px; }
+</style>
+<div class="lx-animated-wrapper lx-gif-optimized">
+  <div class="lx-attributes-panel">
+    <div class="lx-legend">Highlights Legend: <span class="lx-label" style="background-color:#D2E3FC;">실패내성_발달</span> <span class="lx-label" style="background-color:#C8E6C9;">인지부하_분석</span> <span class="lx-label" style="background-color:#FEF0C3;">자기조절학습_어려움</span></div>
+    <div id="attributesContainer"></div>
+  </div>
+  <div class="lx-text-window" id="textWindow">
+
+        오늘 이차방정식을 배웠는데 <span class="lx-highlight lx-current-highlight" data-idx="0" style="background-color:#C8E6C9;">공식은 외웠지만 언제 써야 하는지</span> 모르겠어요. 
+        <span class="lx-highlight" data-idx="1" style="background-color:#C8E6C9;">선생님이 판별식 D=b²-4ac라고 하시는데, 이게 뭘 판별하는 건지 이해가 안</span> 돼요. 
+        <span class="lx-highlight" data-idx="2" style="background-color:#C8E6C9;">문제에서 &#x27;근과 계수의 관계&#x27;라는 말이 나오면 머리가</span> 하얘져요. 
+        <span class="lx-highlight" data-idx="3" style="background-color:#FEF0C3;">친구들은 다 이해한 것 같은데 저만 못 따라가는 것 같아서</span> 부끄러워요. 
+        <span class="lx-highlight" data-idx="4" style="background-color:#FEF0C3;">집에서 인터넷 강의를 봐도 너무 빨라서 멈추고 다시 보기를 계속</span> 반복해요. 
+        <span class="lx-highlight" data-idx="5" style="background-color:#D2E3FC;">수학이 원래 좋아했는데 요즘은 수학 시간이 오는 게</span> 두려워요.
+
+  </div>
+  <div class="lx-controls">
+    <div class="lx-button-row">
+      <button class="lx-control-btn" onclick="playPause()">▶️ Play</button>
+      <button class="lx-control-btn" onclick="prevExtraction()">⏮ Previous</button>
+      <button class="lx-control-btn" onclick="nextExtraction()">⏭ Next</button>
+    </div>
+    <div class="lx-progress-container">
+      <input type="range" id="progressSlider" class="lx-progress-slider"
+             min="0" max="5" value="0"
+             onchange="jumpToExtraction(this.value)">
+    </div>
+    <div class="lx-status-text">
+      Entity <span id="entityInfo">1/6</span> |
+      Pos <span id="posInfo">[28-46]</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const extractions = [{"index": 0, "class": "\uc778\uc9c0\ubd80\ud558_\ubd84\uc11d", "text": "\uacf5\uc2dd\uc740 \uc678\uc6e0\uc9c0\ub9cc \uc5b8\uc81c \uc368\uc57c \ud558\ub294\uc9c0 \ubaa8\ub974\uaca0\uc5b4\uc694", "color": "#C8E6C9", "startPos": 28, "endPos": 46, "beforeText": "\n            \uc624\ub298 \uc774\ucc28\ubc29\uc815\uc2dd\uc744 \ubc30\uc6e0\ub294\ub370 ", "extractionText": "\uacf5\uc2dd\uc740 \uc678\uc6e0\uc9c0\ub9cc \uc5b8\uc81c \uc368\uc57c \ud558\ub294\uc9c0", "afterText": " \ubaa8\ub974\uaca0\uc5b4\uc694. \n            \uc120\uc0dd\ub2d8\uc774 \ud310\ubcc4\uc2dd D=b\u00b2-4ac\ub77c\uace0 \ud558\uc2dc\ub294\ub370, \uc774\uac8c \ubb58 \ud310\ubcc4\ud558\ub294 \uac74\uc9c0 \uc774\ud574\uac00 \uc548 \ub3fc\uc694. \n            \ubb38\uc81c\uc5d0\uc11c &#x27;\uadfc\uacfc \uacc4\uc218\uc758 \uad00\uacc4&#x27;\ub77c\ub294 \ub9d0\uc774 \ub098\uc624\uba74 \uba38\ub9ac\uac00 \ud558\uc598\uc838\uc694. \n            \uce5c\uad6c\ub4e4\uc740 \ub2e4 \uc774\ud574\ud55c \uac83 \uac19\uc740\ub370 \uc800", "attributesHtml": "<div><strong>class:</strong> \uc778\uc9c0\ubd80\ud558_\ubd84\uc11d</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\ubd80\ud558\uc720\ud615</span>: <span class=\"lx-attr-value\">\uc678\uc7ac\uc801_\ubd80\ud558</span>, <span class=\"lx-attr-key\">\uc6d0\uc778</span>: <span class=\"lx-attr-value\">\uac1c\ub150_\uc801\uc6a9_\uc5b4\ub824\uc6c0</span>, <span class=\"lx-attr-key\">\uc2ec\uac01\ub3c4</span>: <span class=\"lx-attr-value\">\uc911\uac04</span>, <span class=\"lx-attr-key\">\ud574\uacb0\ucc45</span>: <span class=\"lx-attr-value\">\uc2e4\uc0dd\ud65c_\uc608\uc2dc_\ubc0f_\ubb38\uc81c_\ub9e5\ub77d_\uc81c\uacf5</span>}</div>"}, {"index": 1, "class": "\uc778\uc9c0\ubd80\ud558_\ubd84\uc11d", "text": "\uc120\uc0dd\ub2d8\uc774 \ud310\ubcc4\uc2dd D=b\u00b2-4ac\ub77c\uace0 \ud558\uc2dc\ub294\ub370, \uc774\uac8c \ubb58 \ud310\ubcc4\ud558\ub294 \uac74\uc9c0 \uc774\ud574\uac00 \uc548 \ub3fc\uc694", "color": "#C8E6C9", "startPos": 67, "endPos": 111, "beforeText": "\n            \uc624\ub298 \uc774\ucc28\ubc29\uc815\uc2dd\uc744 \ubc30\uc6e0\ub294\ub370 \uacf5\uc2dd\uc740 \uc678\uc6e0\uc9c0\ub9cc \uc5b8\uc81c \uc368\uc57c \ud558\ub294\uc9c0 \ubaa8\ub974\uaca0\uc5b4\uc694. \n            ", "extractionText": "\uc120\uc0dd\ub2d8\uc774 \ud310\ubcc4\uc2dd D=b\u00b2-4ac\ub77c\uace0 \ud558\uc2dc\ub294\ub370, \uc774\uac8c \ubb58 \ud310\ubcc4\ud558\ub294 \uac74\uc9c0 \uc774\ud574\uac00 \uc548", "afterText": " \ub3fc\uc694. \n            \ubb38\uc81c\uc5d0\uc11c &#x27;\uadfc\uacfc \uacc4\uc218\uc758 \uad00\uacc4&#x27;\ub77c\ub294 \ub9d0\uc774 \ub098\uc624\uba74 \uba38\ub9ac\uac00 \ud558\uc598\uc838\uc694. \n            \uce5c\uad6c\ub4e4\uc740 \ub2e4 \uc774\ud574\ud55c \uac83 \uac19\uc740\ub370 \uc800\ub9cc \ubabb \ub530\ub77c\uac00\ub294 \uac83 \uac19\uc544\uc11c \ubd80\ub044\ub7ec\uc6cc\uc694. \n            \uc9d1\uc5d0\uc11c \uc778\ud130\ub137 \uac15\uc758\ub97c \ubd10\ub3c4 \ub108\ubb34 \ube68\ub77c\uc11c \uba48\ucd94\uace0 \ub2e4\uc2dc \ubcf4", "attributesHtml": "<div><strong>class:</strong> \uc778\uc9c0\ubd80\ud558_\ubd84\uc11d</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\ubd80\ud558\uc720\ud615</span>: <span class=\"lx-attr-value\">\ub0b4\uc7ac\uc801_\ubd80\ud558</span>, <span class=\"lx-attr-key\">\uc6d0\uc778</span>: <span class=\"lx-attr-value\">\uac1c\ub150_\uc758\ubbf8_\ubd88\uba85\ud655</span>, <span class=\"lx-attr-key\">\uc2ec\uac01\ub3c4</span>: <span class=\"lx-attr-value\">\ub192\uc74c</span>, <span class=\"lx-attr-key\">\ud574\uacb0\ucc45</span>: <span class=\"lx-attr-value\">\uac1c\ub150_\uc2dc\uac01\ud654_\ubc0f_\ub2e8\uacc4\ubcc4_\uc124\uba85</span>}</div>"}, {"index": 2, "class": "\uc778\uc9c0\ubd80\ud558_\ubd84\uc11d", "text": "\ubb38\uc81c\uc5d0\uc11c '\uadfc\uacfc \uacc4\uc218\uc758 \uad00\uacc4'\ub77c\ub294 \ub9d0\uc774 \ub098\uc624\uba74 \uba38\ub9ac\uac00 \ud558\uc598\uc838\uc694", "color": "#C8E6C9", "startPos": 129, "endPos": 158, "beforeText": "\n            \uc624\ub298 \uc774\ucc28\ubc29\uc815\uc2dd\uc744 \ubc30\uc6e0\ub294\ub370 \uacf5\uc2dd\uc740 \uc678\uc6e0\uc9c0\ub9cc \uc5b8\uc81c \uc368\uc57c \ud558\ub294\uc9c0 \ubaa8\ub974\uaca0\uc5b4\uc694. \n            \uc120\uc0dd\ub2d8\uc774 \ud310\ubcc4\uc2dd D=b\u00b2-4ac\ub77c\uace0 \ud558\uc2dc\ub294\ub370, \uc774\uac8c \ubb58 \ud310\ubcc4\ud558\ub294 \uac74\uc9c0 \uc774\ud574\uac00 \uc548 \ub3fc\uc694. \n            ", "extractionText": "\ubb38\uc81c\uc5d0\uc11c &#x27;\uadfc\uacfc \uacc4\uc218\uc758 \uad00\uacc4&#x27;\ub77c\ub294 \ub9d0\uc774 \ub098\uc624\uba74 \uba38\ub9ac\uac00", "afterText": " \ud558\uc598\uc838\uc694. \n            \uce5c\uad6c\ub4e4\uc740 \ub2e4 \uc774\ud574\ud55c \uac83 \uac19\uc740\ub370 \uc800\ub9cc \ubabb \ub530\ub77c\uac00\ub294 \uac83 \uac19\uc544\uc11c \ubd80\ub044\ub7ec\uc6cc\uc694. \n            \uc9d1\uc5d0\uc11c \uc778\ud130\ub137 \uac15\uc758\ub97c \ubd10\ub3c4 \ub108\ubb34 \ube68\ub77c\uc11c \uba48\ucd94\uace0 \ub2e4\uc2dc \ubcf4\uae30\ub97c \uacc4\uc18d \ubc18\ubcf5\ud574\uc694. \n            \uc218\ud559\uc774 \uc6d0\ub798 \uc88b\uc544\ud588\ub294\ub370 \uc694\uc998\uc740 \uc218\ud559 \uc2dc\uac04", "attributesHtml": "<div><strong>class:</strong> \uc778\uc9c0\ubd80\ud558_\ubd84\uc11d</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\ubd80\ud558\uc720\ud615</span>: <span class=\"lx-attr-value\">\ub0b4\uc7ac\uc801_\ubd80\ud558</span>, <span class=\"lx-attr-key\">\uc6d0\uc778</span>: <span class=\"lx-attr-value\">\ud2b9\uc815_\uac1c\ub150_\uc5d0_\ub300\ud55c_\uc778\uc9c0\uc801_\ubd80\ub2f4</span>, <span class=\"lx-attr-key\">\uc2ec\uac01\ub3c4</span>: <span class=\"lx-attr-value\">\ub192\uc74c</span>, <span class=\"lx-attr-key\">\ud574\uacb0\ucc45</span>: <span class=\"lx-attr-value\">\uac1c\ub150_\uc138\ubd84\ud654_\ubc0f_\uc5f0\uacb0_\ud559\uc2b5</span>}</div>"}, {"index": 3, "class": "\uc790\uae30\uc870\uc808\ud559\uc2b5_\uc5b4\ub824\uc6c0", "text": "\uce5c\uad6c\ub4e4\uc740 \ub2e4 \uc774\ud574\ud55c \uac83 \uac19\uc740\ub370 \uc800\ub9cc \ubabb \ub530\ub77c\uac00\ub294 \uac83 \uac19\uc544\uc11c \ubd80\ub044\ub7ec\uc6cc\uc694", "color": "#FEF0C3", "startPos": 178, "endPos": 210, "beforeText": "\uacf5\uc2dd\uc740 \uc678\uc6e0\uc9c0\ub9cc \uc5b8\uc81c \uc368\uc57c \ud558\ub294\uc9c0 \ubaa8\ub974\uaca0\uc5b4\uc694. \n            \uc120\uc0dd\ub2d8\uc774 \ud310\ubcc4\uc2dd D=b\u00b2-4ac\ub77c\uace0 \ud558\uc2dc\ub294\ub370, \uc774\uac8c \ubb58 \ud310\ubcc4\ud558\ub294 \uac74\uc9c0 \uc774\ud574\uac00 \uc548 \ub3fc\uc694. \n            \ubb38\uc81c\uc5d0\uc11c &#x27;\uadfc\uacfc \uacc4\uc218\uc758 \uad00\uacc4&#x27;\ub77c\ub294 \ub9d0\uc774 \ub098\uc624\uba74 \uba38\ub9ac\uac00 \ud558\uc598\uc838\uc694. \n            ", "extractionText": "\uce5c\uad6c\ub4e4\uc740 \ub2e4 \uc774\ud574\ud55c \uac83 \uac19\uc740\ub370 \uc800\ub9cc \ubabb \ub530\ub77c\uac00\ub294 \uac83 \uac19\uc544\uc11c", "afterText": " \ubd80\ub044\ub7ec\uc6cc\uc694. \n            \uc9d1\uc5d0\uc11c \uc778\ud130\ub137 \uac15\uc758\ub97c \ubd10\ub3c4 \ub108\ubb34 \ube68\ub77c\uc11c \uba48\ucd94\uace0 \ub2e4\uc2dc \ubcf4\uae30\ub97c \uacc4\uc18d \ubc18\ubcf5\ud574\uc694. \n            \uc218\ud559\uc774 \uc6d0\ub798 \uc88b\uc544\ud588\ub294\ub370 \uc694\uc998\uc740 \uc218\ud559 \uc2dc\uac04\uc774 \uc624\ub294 \uac8c \ub450\ub824\uc6cc\uc694.\n            ", "attributesHtml": "<div><strong>class:</strong> \uc790\uae30\uc870\uc808\ud559\uc2b5_\uc5b4\ub824\uc6c0</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\ubb38\uc81c\uc601\uc5ed</span>: <span class=\"lx-attr-value\">\uc790\uae30\ud6a8\ub2a5\uac10_\ubc0f_\uc0ac\ud68c\uc801_\ube44\uad50</span>, <span class=\"lx-attr-key\">\uc790\uae30\ud6a8\ub2a5\uac10</span>: <span class=\"lx-attr-value\">\ub0ae\uc74c</span>, <span class=\"lx-attr-key\">\ud574\uacb0\uc804\ub7b5</span>: <span class=\"lx-attr-value\">\uac1c\ubcc4_\uc131\uc7a5_\uacfc\uc815_\uac15\uc870_\ubc0f_\uc131\uacf5_\uacbd\ud5d8_\uc81c\uacf5</span>, <span class=\"lx-attr-key\">\uc9c0\uc6d0\ud544\uc694</span>: <span class=\"lx-attr-value\">\uae0d\uc815\uc801_\ud53c\ub4dc\ubc31_\ubc0f_\uc815\uc11c\uc801_\uc9c0\uc9c0</span>}</div>"}, {"index": 4, "class": "\uc790\uae30\uc870\uc808\ud559\uc2b5_\uc5b4\ub824\uc6c0", "text": "\uc9d1\uc5d0\uc11c \uc778\ud130\ub137 \uac15\uc758\ub97c \ubd10\ub3c4 \ub108\ubb34 \ube68\ub77c\uc11c \uba48\ucd94\uace0 \ub2e4\uc2dc \ubcf4\uae30\ub97c \uacc4\uc18d \ubc18\ubcf5\ud574\uc694", "color": "#FEF0C3", "startPos": 231, "endPos": 266, "beforeText": "4ac\ub77c\uace0 \ud558\uc2dc\ub294\ub370, \uc774\uac8c \ubb58 \ud310\ubcc4\ud558\ub294 \uac74\uc9c0 \uc774\ud574\uac00 \uc548 \ub3fc\uc694. \n            \ubb38\uc81c\uc5d0\uc11c &#x27;\uadfc\uacfc \uacc4\uc218\uc758 \uad00\uacc4&#x27;\ub77c\ub294 \ub9d0\uc774 \ub098\uc624\uba74 \uba38\ub9ac\uac00 \ud558\uc598\uc838\uc694. \n            \uce5c\uad6c\ub4e4\uc740 \ub2e4 \uc774\ud574\ud55c \uac83 \uac19\uc740\ub370 \uc800\ub9cc \ubabb \ub530\ub77c\uac00\ub294 \uac83 \uac19\uc544\uc11c \ubd80\ub044\ub7ec\uc6cc\uc694. \n            ", "extractionText": "\uc9d1\uc5d0\uc11c \uc778\ud130\ub137 \uac15\uc758\ub97c \ubd10\ub3c4 \ub108\ubb34 \ube68\ub77c\uc11c \uba48\ucd94\uace0 \ub2e4\uc2dc \ubcf4\uae30\ub97c \uacc4\uc18d", "afterText": " \ubc18\ubcf5\ud574\uc694. \n            \uc218\ud559\uc774 \uc6d0\ub798 \uc88b\uc544\ud588\ub294\ub370 \uc694\uc998\uc740 \uc218\ud559 \uc2dc\uac04\uc774 \uc624\ub294 \uac8c \ub450\ub824\uc6cc\uc694.\n            ", "attributesHtml": "<div><strong>class:</strong> \uc790\uae30\uc870\uc808\ud559\uc2b5_\uc5b4\ub824\uc6c0</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\ubb38\uc81c\uc601\uc5ed</span>: <span class=\"lx-attr-value\">\ud559\uc2b5_\uc18d\ub3c4_\uc870\uc808_\ubc0f_\uc9d1\uc911\ub825</span>, <span class=\"lx-attr-key\">\uc790\uae30\ud6a8\ub2a5\uac10</span>: <span class=\"lx-attr-value\">\ubcf4\ud1b5</span>, <span class=\"lx-attr-key\">\ud574\uacb0\uc804\ub7b5</span>: <span class=\"lx-attr-value\">\ub2a5\ub3d9\uc801_\ud559\uc2b5_\uc804\ub7b5_\uc9c0\ub3c4_\ubc0f_\uc18d\ub3c4_\uc870\uc808_\uc790\ub8cc_\ud65c\uc6a9</span>, <span class=\"lx-attr-key\">\uc9c0\uc6d0\ud544\uc694</span>: <span class=\"lx-attr-value\">\uc790\uae30_\uc8fc\ub3c4_\ud559\uc2b5_\uae30\uc220_\ud6c8\ub828</span>}</div>"}, {"index": 5, "class": "\uc2e4\ud328\ub0b4\uc131_\ubc1c\ub2ec", "text": "\uc218\ud559\uc774 \uc6d0\ub798 \uc88b\uc544\ud588\ub294\ub370 \uc694\uc998\uc740 \uc218\ud559 \uc2dc\uac04\uc774 \uc624\ub294 \uac8c \ub450\ub824\uc6cc\uc694", "color": "#D2E3FC", "startPos": 286, "endPos": 314, "beforeText": "\uacfc \uacc4\uc218\uc758 \uad00\uacc4&#x27;\ub77c\ub294 \ub9d0\uc774 \ub098\uc624\uba74 \uba38\ub9ac\uac00 \ud558\uc598\uc838\uc694. \n            \uce5c\uad6c\ub4e4\uc740 \ub2e4 \uc774\ud574\ud55c \uac83 \uac19\uc740\ub370 \uc800\ub9cc \ubabb \ub530\ub77c\uac00\ub294 \uac83 \uac19\uc544\uc11c \ubd80\ub044\ub7ec\uc6cc\uc694. \n            \uc9d1\uc5d0\uc11c \uc778\ud130\ub137 \uac15\uc758\ub97c \ubd10\ub3c4 \ub108\ubb34 \ube68\ub77c\uc11c \uba48\ucd94\uace0 \ub2e4\uc2dc \ubcf4\uae30\ub97c \uacc4\uc18d \ubc18\ubcf5\ud574\uc694. \n            ", "extractionText": "\uc218\ud559\uc774 \uc6d0\ub798 \uc88b\uc544\ud588\ub294\ub370 \uc694\uc998\uc740 \uc218\ud559 \uc2dc\uac04\uc774 \uc624\ub294 \uac8c", "afterText": " \ub450\ub824\uc6cc\uc694.\n            ", "attributesHtml": "<div><strong>class:</strong> \uc2e4\ud328\ub0b4\uc131_\ubc1c\ub2ec</div><div><strong>attributes:</strong> {<span class=\"lx-attr-key\">\uc2e4\ud328\uc778\uc2dd</span>: <span class=\"lx-attr-value\">\ud559\uc2b5_\ubd80\ub2f4_\ubc0f_\ubd80\uc815\uc801_\uac10\uc815</span>, <span class=\"lx-attr-key\">\uc131\uc7a5\ub9c8\uc778\ub4dc\uc14b</span>: <span class=\"lx-attr-value\">\uc704\ucd95</span>, <span class=\"lx-attr-key\">\ud68c\ubcf5\ud0c4\ub825\uc131</span>: <span class=\"lx-attr-value\">\ub0ae\uc74c</span>, <span class=\"lx-attr-key\">\uc9c0\uc18d\ud559\uc2b5\uc758\uc9c0</span>: <span class=\"lx-attr-value\">\uc57d\ud654</span>}</div>"}];
+    let currentIndex = 0;
+    let isPlaying = false;
+    let animationInterval = null;
+    let animationSpeed = 1.0;
+
+    function updateDisplay() {
+      const extraction = extractions[currentIndex];
+      if (!extraction) return;
+
+      document.getElementById('attributesContainer').innerHTML = extraction.attributesHtml;
+      document.getElementById('entityInfo').textContent = (currentIndex + 1) + '/' + extractions.length;
+      document.getElementById('posInfo').textContent = '[' + extraction.startPos + '-' + extraction.endPos + ']';
+      document.getElementById('progressSlider').value = currentIndex;
+
+      const playBtn = document.querySelector('.lx-control-btn');
+      if (playBtn) playBtn.textContent = isPlaying ? '⏸ Pause' : '▶️ Play';
+
+      const prevHighlight = document.querySelector('.lx-text-window .lx-current-highlight');
+      if (prevHighlight) prevHighlight.classList.remove('lx-current-highlight');
+      const currentSpan = document.querySelector('.lx-text-window span[data-idx="' + currentIndex + '"]');
+      if (currentSpan) {
+        currentSpan.classList.add('lx-current-highlight');
+        currentSpan.scrollIntoView({block: 'center', behavior: 'smooth'});
+      }
+    }
+
+    function nextExtraction() {
+      currentIndex = (currentIndex + 1) % extractions.length;
+      updateDisplay();
+    }
+
+    function prevExtraction() {
+      currentIndex = (currentIndex - 1 + extractions.length) % extractions.length;
+      updateDisplay();
+    }
+
+    function jumpToExtraction(index) {
+      currentIndex = parseInt(index);
+      updateDisplay();
+    }
+
+    function playPause() {
+      if (isPlaying) {
+        clearInterval(animationInterval);
+        isPlaying = false;
+      } else {
+        animationInterval = setInterval(nextExtraction, animationSpeed * 1000);
+        isPlaying = true;
+      }
+      updateDisplay();
+    }
+
+    window.playPause = playPause;
+    window.nextExtraction = nextExtraction;
+    window.prevExtraction = prevExtraction;
+    window.jumpToExtraction = jumpToExtraction;
+
+    updateDisplay();
+  })();
+</script>

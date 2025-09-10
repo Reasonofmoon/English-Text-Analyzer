@@ -1,0 +1,352 @@
+{
+  "title": "로버트 프로스트 - The Road Not Taken",
+  "text": "Two roads diverged in a yellow wood,\nAnd sorry I could not travel both\nAnd be one traveler, long I stood\nAnd looked down one as far as I could\nTo where it bent in the undergrowth;\n\nThen took the other, as just as fair,\nAnd having perhaps the better claim,\nBecause it was grassy and wanted wear;\nThough as for that the passing there\nHad worn them really about the same.",
+  "analysis_date": "2025년 09월 09일",
+  "word_count": 72,
+  "char_count": 368,
+  "aspects": {
+    "rhetorical_devices": {
+      "name": "수사법 분석",
+      "extractions": [
+        {
+          "class": "metaphor",
+          "text": "Two roads diverged in a yellow wood",
+          "attributes": {
+            "type": "metaphor",
+            "comparison": "roads = life choices or paths; yellow wood = a significant stage or decision point in life",
+            "meaning": "Represents a critical moment of decision-making in one's life, where different paths lead to different futures.",
+            "effect": "Symbolizes the universal human experience of facing choices and the uncertainty of their outcomes, adding depth to the narrative.",
+            "educational_note": "인생의 갈림길과 중요한 선택의 순간을 은유적으로 표현하여 독자로 하여금 삶의 방향성에 대해 성찰하게 합니다."
+          },
+          "position": {
+            "start": 0,
+            "end": 35
+          }
+        },
+        {
+          "class": "simile",
+          "text": "Then took the other, as just as fair",
+          "attributes": {
+            "type": "simile",
+            "comparison": "the second road's fairness = the first road's fairness",
+            "emotion": "neutrality_assessment",
+            "educational_note": "'as'를 사용하여 두 길이 외형적으로 비슷하게 매력적임을 직접적으로 비교하며, 선택의 주관성을 암시합니다."
+          },
+          "position": {
+            "start": 181,
+            "end": 217
+          }
+        },
+        {
+          "class": "simile",
+          "text": "Had worn them really about the same",
+          "attributes": {
+            "type": "simile",
+            "comparison": "wear on both roads = similar",
+            "emotion": "realization_observation",
+            "educational_note": "두 길의 실제 사용 정도가 비슷하다는 것을 'about the same'으로 비교하여, 덜 밟힌 길을 선택했다는 화자의 초기 믿음에 대한 반전을 제시합니다."
+          },
+          "position": {
+            "start": 332,
+            "end": 367
+          }
+        },
+        {
+          "class": "characterization",
+          "text": "Because it was grassy and wanted wear",
+          "attributes": {
+            "method": "personification",
+            "trait": "inviting_untouched",
+            "technique": "giving human desire to an inanimate object",
+            "educational_note": "길이 '닳기를 원한다'는 표현으로 무생물인 길에 인간적인 욕망을 부여하여, 덜 밟힌 길에 대한 화자의 매력과 기대를 강조합니다."
+          },
+          "position": {
+            "start": 256,
+            "end": 293
+          }
+        },
+        {
+          "class": "tone",
+          "text": "And having perhaps the better claim, Because it was grassy and wanted wear; Though as for that the passing there Had worn them really about the same.",
+          "attributes": {
+            "tone": "reflective_ironic",
+            "technique": "situational_irony",
+            "emotion": "contemplation_subtle_disillusionment",
+            "educational_note": "화자가 덜 밟힌 길을 선택했다고 믿었지만, 실제로는 두 길이 비슷하게 닳았다는 깨달음을 통해 선택의 본질과 인간의 자기 기만에 대한 반어적 성찰을 보여줍니다."
+          },
+          "position": {
+            "start": 219,
+            "end": 368
+          }
+        }
+      ],
+      "count": 5
+    },
+    "sound_devices": {
+      "name": "음성 기법 분석",
+      "extractions": [
+        {
+          "class": "style",
+          "text": "yellow wood, wanted wear; Then took the",
+          "attributes": {
+            "technique": "alliteration",
+            "effect": "Creates a gentle, flowing sound, enhancing the natural imagery and the contemplative mood, while also adding a subtle emphasis to certain phrases.",
+            "rhythm": "smooth, subtle",
+            "educational_note": "같은 자음의 반복으로 부드러운 소리를 만들어내며, 자연의 이미지를 강조하고 사색적인 분위기를 조성합니다. 특정 구절에 미묘한 강조를 더하기도 합니다."
+          },
+          "position": {
+            "start": 24,
+            "end": 36
+          }
+        },
+        {
+          "class": "style",
+          "text": "wood/stood/could (A), both/undergrowth (B) in stanza 1; fair/wear/there (C), claim/same (D) in stanza 2",
+          "attributes": {
+            "technique": "rhyme scheme (ABAAB, CDECE)",
+            "effect": "Provides a consistent, musical quality, making the poem memorable and contributing to its reflective, almost song-like rhythm. It creates a sense of order and contemplation.",
+            "rhythm": "consistent, melodic",
+            "educational_note": "규칙적인 각운은 시에 일관된 음악성을 부여하고, 기억하기 쉽게 만들며, 사색적이고 노래 같은 운율에 기여합니다. 질서와 사색의 느낌을 조성합니다."
+          },
+          "position": {
+            "start": null,
+            "end": null
+          }
+        },
+        {
+          "class": "style",
+          "text": "The overall rhythm of the poem",
+          "attributes": {
+            "technique": "iambic tetrameter",
+            "effect": "Creates a steady, measured, and conversational pace, suitable for the speaker's thoughtful deliberation and the reflective nature of the theme. It gives the poem a calm, deliberate mood.",
+            "rhythm": "steady, contemplative",
+            "educational_note": "일관된 약강 4보격 운율은 시에 안정적이고 사색적인 속도를 부여하여 화자의 신중한 고민과 주제의 성찰적 본질을 잘 나타냅니다. 차분하고 신중한 분위기를 조성합니다."
+          },
+          "position": {
+            "start": null,
+            "end": null
+          }
+        },
+        {
+          "class": "style",
+          "text": "Repetition of 'And' at the beginning of several lines",
+          "attributes": {
+            "technique": "anaphora (repetition)",
+            "effect": "Connects ideas, builds a sense of progression, and emphasizes the speaker's detailed observation and internal monologue. It creates a cumulative, flowing rhythm that draws the reader deeper into the narrative.",
+            "rhythm": "cumulative, flowing",
+            "educational_note": "'And'의 반복은 생각의 연결과 진행감을 부여하며, 화자의 세밀한 관찰과 내적 독백을 강조합니다. 독자를 서사 속으로 더 깊이 끌어들이는 누적적이고 유동적인 운율을 만듭니다."
+          },
+          "position": {
+            "start": null,
+            "end": null
+          }
+        }
+      ],
+      "count": 4
+    },
+    "themes_symbols": {
+      "name": "주제와 상징 분석",
+      "extractions": [
+        {
+          "class": "theme",
+          "text": "Two roads diverged in a yellow wood, And sorry I could not travel both And be one traveler, long I stood And looked down one as far as I could To where it bent in the undergrowth;",
+          "attributes": {
+            "theme": "Choice and Decision-Making",
+            "symbol": "Diverging roads",
+            "meaning": "The central message revolves around the human experience of facing significant choices in life, the inability to experience all paths, and the contemplation of the chosen versus the unchosen. It highlights the weight of decisions and the irreversible nature of time.",
+            "educational_note": "삶의 중요한 기로에서 선택을 해야 하는 인간의 보편적인 경험과, 선택하지 않은 길에 대한 숙고를 다루는 핵심 주제입니다. 결정의 중요성과 시간의 비가역성을 강조합니다."
+          },
+          "position": {
+            "start": 0,
+            "end": 179
+          }
+        },
+        {
+          "class": "theme",
+          "text": "Two roads diverged",
+          "attributes": {
+            "theme": "Life's Journey and Paths (Motif)",
+            "symbol": "The roads",
+            "meaning": "The roads are the primary symbol and a recurring motif, representing different life paths, opportunities, or philosophical directions one can take. Their divergence signifies a critical juncture where a decision must be made, shaping one's future.",
+            "educational_note": "길은 인생의 여정, 기회, 또는 철학적 방향을 상징하는 주요 요소이자 반복되는 모티프입니다. 길이 갈라지는 지점은 중요한 결정을 내려야 하는 순간을 의미하며, 이는 개인의 미래를 형성합니다."
+          },
+          "position": {
+            "start": 0,
+            "end": 18
+          }
+        },
+        {
+          "class": "theme",
+          "text": "yellow wood",
+          "attributes": {
+            "theme": "Transition and Reflection",
+            "symbol": "Yellow wood (Autumn)",
+            "meaning": "The 'yellow wood' symbolizes autumn, a season often associated with maturity, change, and reflection. It sets a contemplative and slightly melancholic mood, suggesting a significant moment in time where a life-altering decision is being made.",
+            "educational_note": "노란 숲은 가을을 상징하며, 변화, 성숙, 그리고 회고의 시기를 나타냅니다. 사색적이고 약간은 우울한 분위기를 조성하여 인생의 중요한 결정이 이루어지는 순간임을 암시합니다."
+          },
+          "position": {
+            "start": 24,
+            "end": 35
+          }
+        },
+        {
+          "class": "theme",
+          "text": "Then took the other, as just as fair, And having perhaps the better claim, Because it was grassy and wanted wear; Though as for that the passing there Had worn them really about the same.",
+          "attributes": {
+            "theme": "The Perception of Difference and Individuality",
+            "symbol": "The 'less traveled' road",
+            "meaning": "This theme explores the human tendency to rationalize choices and the often-illusory nature of perceiving one path as significantly different or 'less traveled' than another. It questions the true extent of individuality in decision-making and the narratives we construct around our choices, suggesting that paths might be more similar than we imagine.",
+            "educational_note": "선택을 합리화하려는 인간의 경향과, 한 길이 다른 길보다 '덜 다녔다'고 인식하는 것이 종종 환상일 수 있다는 점을 탐구합니다. 결정에 있어 개성의 진정한 의미와 우리가 선택에 대해 만들어내는 서사를 질문하며, 실제로는 길이 크게 다르지 않을 수 있음을 암시합니다."
+          },
+          "position": {
+            "start": 181,
+            "end": 368
+          }
+        }
+      ],
+      "count": 4
+    },
+    "style_tone": {
+      "name": "문체와 어조 분석",
+      "extractions": [
+        {
+          "class": "style",
+          "text": "The poem's style is characterized by its flowing narrative and natural diction.",
+          "attributes": {
+            "technique": "complex_sentence_structure_and_accessible_vocabulary",
+            "effect": "creates_a_contemplative_and_personal_reading_experience",
+            "rhythm": "unhurried_and_reflective",
+            "educational_note": "일상적인 어휘와 여러 절을 연결하는 유려한 문장 구조를 사용하여 사색적이고 서술적인 흐름을 만들며, 독자가 화자의 내면세계에 몰입하게 함."
+          },
+          "position": {
+            "start": null,
+            "end": null
+          }
+        },
+        {
+          "class": "tone",
+          "text": "The tone is reflective and subtly ambivalent, expressing a thoughtful deliberation about choices.",
+          "attributes": {
+            "tone": "reflective_and_ambivalent",
+            "technique": "first_person_narration_and_juxtaposition_of_ideal_and_reality",
+            "emotion": "pensiveness_and_deliberation_with_a_hint_of_wistfulness",
+            "educational_note": "1인칭 시점을 통해 화자의 개인적인 사색과 선택에 대한 복합적인 감정(아쉬움, 현실 인식)을 드러내며, 독자에게도 삶의 선택에 대한 성찰을 유도함."
+          },
+          "position": {
+            "start": null,
+            "end": null
+          }
+        }
+      ],
+      "count": 2
+    },
+    "structure_form": {
+      "name": "구조와 형식 분석",
+      "extractions": [
+        {
+          "class": "style",
+          "text": "Two roads diverged in a yellow wood,And sorry I could not travel bothAnd be one traveler, long I stoodAnd looked down one as far as I couldTo where it bent in the undergrowth;Then took the other, as just as fair,And having perhaps the better claim,Because it was grassy and wanted wear;Though as for that the passing thereHad worn them really about the same.",
+          "attributes": {
+            "technique": "Stanzaic structure (two stanzas, ABAAB rhyme scheme, iambic tetrameter)",
+            "effect": "Establishes a reflective, narrative tone, guiding the reader through the speaker's dilemma and decision-making process. The consistent form provides a structured framework for exploring complex themes.",
+            "rhythm": "Consistent meter and rhyme create a steady, contemplative pace, enhancing the poem's musicality and memorability.",
+            "educational_note": "The poem's formal structure, typical of lyric poetry, allows for a focused exploration of personal feelings and philosophical ideas within a controlled and aesthetically pleasing form."
+          },
+          "position": {
+            "start": 0,
+            "end": 65
+          }
+        },
+        {
+          "class": "style",
+          "text": "Then took the other",
+          "attributes": {
+            "technique": "Transitional phrase",
+            "effect": "Marks the decisive moment of choice, shifting the narrative from deliberation to action and moving the reader's focus from the first road to the second.",
+            "educational_note": "Simple yet powerful transitional phrases like 'Then took the other' are crucial for guiding the reader through changes in narrative progression, time, or the speaker's thought process."
+          },
+          "position": {
+            "start": 181,
+            "end": 200
+          }
+        },
+        {
+          "class": "style",
+          "text": "And looked down one as far as I could... Then took the other, as just as fair,And having perhaps the better claim,Because it was grassy and wanted wear;Though as for that the passing thereHad worn them really about the same.",
+          "attributes": {
+            "technique": "Juxtaposition and subtle contrast",
+            "effect": "Highlights the speaker's internal conflict and the ambiguity of choice. The initial perceived difference between the roads is immediately undercut, suggesting that choices often appear more distinct than they truly are, leading to a deeper reflection on the nature of decision-making.",
+            "educational_note": "The contrast between the initial perception of the roads and the speaker's subsequent realization of their similarity is central to the poem's theme, emphasizing the subjective nature of choice and the potential for retrospective rationalization."
+          },
+          "position": {
+            "start": 105,
+            "end": 368
+          }
+        },
+        {
+          "class": "style",
+          "text": "And looked down one as far as I could... Then took the other, as just as fair",
+          "attributes": {
+            "technique": "Parallel phrasing and stanzaic structure",
+            "effect": "Emphasizes the fundamental similarity of the choices and the speaker's dilemma, reinforcing the idea that both paths, despite initial appearances, might lead to similar outcomes or present similar challenges. This structural repetition underscores the difficulty and the subjective nature of making a significant life choice.",
+            "rhythm": "The consistent structure creates a sense of balance and inevitability in the decision-making process, reflecting the speaker's careful consideration of each option.",
+            "educational_note": "Parallel structure in poetry often serves to highlight comparisons or contrasts, creating a sense of balance or reinforcing a central idea. Here, it underscores the speaker's dilemma between two seemingly similar paths."
+          },
+          "position": {
+            "start": 105,
+            "end": 217
+          }
+        }
+      ],
+      "count": 4
+    },
+    "character_development": {
+      "name": "인물 분석",
+      "extractions": [
+        {
+          "class": "characterization",
+          "text": "And sorry I could not travel both",
+          "attributes": {
+            "method": "indirect_characterization",
+            "trait": "reflective_and_aware_of_limitations",
+            "technique": "internal_monologue",
+            "educational_note": "This line reveals the speaker's immediate understanding of the inherent dilemma of choice – that choosing one path means foregoing another. This characterization of a reflective individual grappling with the finality of decisions is central to the poem's exploration of regret and the human condition of choice."
+          },
+          "position": {
+            "start": 37,
+            "end": 70
+          }
+        },
+        {
+          "class": "characterization",
+          "text": "long I stood And looked down one as far as I could To where it bent in the undergrowth;",
+          "attributes": {
+            "method": "indirect_characterization",
+            "trait": "deliberative_and_cautious",
+            "technique": "description_of_action",
+            "educational_note": "The speaker's prolonged pause and careful observation before making a decision highlight a cautious and thoughtful personality. This deliberation emphasizes the weight and significance the speaker places on their choice, contributing to the poem's theme of life's critical junctures."
+          },
+          "position": {
+            "start": 92,
+            "end": 179
+          }
+        },
+        {
+          "class": "characterization",
+          "text": "Then took the other, as just as fair, And having perhaps the better claim, Because it was grassy and wanted wear; Though as for that the passing there Had worn them really about the same.",
+          "attributes": {
+            "method": "indirect_characterization",
+            "trait": "rationalizing_and_retrospective",
+            "technique": "internal_monologue_and_contrasting_observations",
+            "educational_note": "This passage reveals the speaker's tendency to rationalize their choice, initially claiming one path was less traveled, only to immediately contradict this observation. This characterization of a person who might retrospectively justify their decisions is crucial for understanding the poem's nuanced message about the subjective nature of memory and the construction of personal narratives around life choices."
+          },
+          "position": {
+            "start": 181,
+            "end": 368
+          }
+        }
+      ],
+      "count": 3
+    }
+  }
+}

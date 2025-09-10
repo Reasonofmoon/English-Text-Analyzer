@@ -1,101 +1,133 @@
-# Copyright 2025 Google LLC.
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License at
-#
-#     http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
-
 [build-system]
-requires = ["setuptools>=67.0.0", "wheel"]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "langextract"
-version = "1.0.3"
-description = "LangExtract: A library for extracting structured data from language models"
+name = "english-text-analyzer"
+dynamic = ["version"]
+description = "Comprehensive English text analysis tool for educational purposes"
 readme = "README.md"
-requires-python = ">=3.10"
-license = "Apache-2.0"
+license = {text = "MIT"}
 authors = [
-    {name = "Akshay Goel", email = "goelak@google.com"}
+    {name = "English Text Analysis Team", email = "team@englishanalyzer.com"}
 ]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Education",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Education",
+    "Topic :: Text Processing :: Linguistic",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.8"
 dependencies = [
-    "absl-py>=1.0.0",
-    "aiohttp>=3.8.0",
-    "async_timeout>=4.0.0",
-    "exceptiongroup>=1.1.0",
-    "google-genai>=0.1.0",
-    "ml-collections>=0.1.0",
-    "more-itertools>=8.0.0",
+    "langextract>=0.1.0",
+    "pyyaml>=6.0",
     "numpy>=1.20.0",
-    "openai>=1.50.0",
-    "pandas>=1.3.0",
-    "pydantic>=1.8.0",
-    "python-dotenv>=0.19.0",
-    "PyYAML>=6.0",
-    "requests>=2.25.0",
-    "tqdm>=4.64.0",
-    "typing-extensions>=4.0.0"
+    "reportlab>=3.6.0",
 ]
-
-[project.urls]
-"Homepage" = "https://github.com/google/langextract"
-"Repository" = "https://github.com/google/langextract"
-"Documentation" = "https://github.com/google/langextract/blob/main/README.md"
-"Bug Tracker" = "https://github.com/google/langextract/issues"
 
 [project.optional-dependencies]
 dev = [
-    "pyink~=24.3.0",
-    "isort>=5.13.0",
-    "pylint>=3.0.0",
-    "pytype>=2024.10.11",
-    "tox>=4.0.0"
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=22.0.0",
+    "flake8>=5.0.0",
+    "mypy>=1.0.0",
 ]
-test = [
-    "pytest>=7.4.0",
-    "tomli>=2.0.0"
+web = [
+    "flask>=2.0.0",
+    "jinja2>=3.0.0",
+]
+all = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=22.0.0",
+    "flake8>=5.0.0",
+    "mypy>=1.0.0",
+    "flask>=2.0.0",
+    "jinja2>=3.0.0",
 ]
 
-[tool.setuptools]
-packages = ["langextract"]
-include-package-data = false
+[project.scripts]
+eta = "english_text_analyzer.cli.main:main"
+english-text-analyzer = "english_text_analyzer.cli.main:main"
 
-[tool.setuptools.exclude-package-data]
-"*" = [
-    "docs*",
-    "tests*",
-    "kokoro*",
-    "*.gif",
-    "*.svg",
+[project.urls]
+Homepage = "https://github.com/your-org/english-text-analyzer"
+Documentation = "https://english-text-analyzer.readthedocs.io/"
+Repository = "https://github.com/your-org/english-text-analyzer"
+"Bug Tracker" = "https://github.com/your-org/english-text-analyzer/issues"
+
+[tool.setuptools.dynamic]
+version = {attr = "english_text_analyzer.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["english_text_analyzer*"]
+
+[tool.setuptools.package-data]
+english_text_analyzer = [
+    "templates/*.html",
+    "static/*.css", 
+    "static/*.js",
+    "config/*.yaml",
+    "config/*.json",
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-python_files = "*_test.py"
-python_classes = "Test*"
-python_functions = "test_*"
-# Show extra test summary info
-addopts = "-ra"
+testpaths = ["english_text_analyzer/tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "-v"
+]
 
-[tool.pyink]
-# Configuration for Google's style guide
-line-length = 80
-unstable = true
-pyink-indentation = 2
-pyink-use-majority-quotes = true
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
 
-[tool.isort]
-# Configuration for Google's style guide
-profile = "google"
-line_length = 80
-force_sort_within_sections = true
-# Allow multiple imports on one line for these modules
-single_line_exclusions = ["typing", "typing_extensions", "collections.abc"]
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "langextract.*",
+    "reportlab.*",
+    "numpy.*",
+]
+ignore_missing_imports = true

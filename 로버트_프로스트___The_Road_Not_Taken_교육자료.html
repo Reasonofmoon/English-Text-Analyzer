@@ -1,0 +1,1136 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로버트 프로스트 - The Road Not Taken - 문학 분석 교육 자료</title>
+    <style>
+        /* A4 인쇄 최적화 스타일 */
+        @page {
+            size: A4;
+            margin: 2cm 1.5cm;
+            @top-center {
+                content: "로버트 프로스트 - The Road Not Taken - 문학 분석";
+                font-size: 10pt;
+                color: #666;
+            }
+            @bottom-center {
+                content: "페이지 " counter(page);
+                font-size: 10pt;
+                color: #666;
+            }
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.4;
+            color: #333;
+            background: white;
+        }
+        
+        /* 인쇄 시 배경색 제거 */
+        @media print {
+            body {
+                background: white !important;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            .page-break {
+                page-break-before: always;
+            }
+            
+            .avoid-break {
+                page-break-inside: avoid;
+            }
+        }
+        
+        /* 헤더 스타일 */
+        .document-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2c3e50;
+        }
+        
+        .document-title {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .document-subtitle {
+            font-size: 12pt;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        .document-info {
+            font-size: 10pt;
+            color: #95a5a6;
+        }
+        
+        /* 작품 정보 박스 */
+        .work-info {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .work-info h2 {
+            font-size: 14pt;
+            color: #495057;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 5px;
+        }
+        
+        .work-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 8px;
+            background: white;
+            border-radius: 3px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .stat-number {
+            font-size: 16pt;
+            font-weight: bold;
+            color: #007bff;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 9pt;
+            color: #6c757d;
+        }
+        
+        /* 원문 텍스트 */
+        .original-text {
+            background: #fff;
+            border: 2px solid #e9ecef;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 25px;
+            font-family: 'Times New Roman', serif;
+            font-size: 12pt;
+            line-height: 1.6;
+            page-break-inside: avoid;
+        }
+        
+        .original-text h3 {
+            font-size: 13pt;
+            color: #495057;
+            margin-bottom: 15px;
+            font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif;
+        }
+        
+        /* 분석 섹션 */
+        .analysis-section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px 5px 0 0;
+            font-size: 13pt;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-content {
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 5px 5px;
+            padding: 20px;
+            background: #fafafa;
+        }
+        
+        /* 분석 항목 */
+        .analysis-item {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            padding: 15px;
+            page-break-inside: avoid;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .item-type {
+            background: #007bff;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 9pt;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .item-text {
+            font-style: italic;
+            color: #495057;
+            font-size: 11pt;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            border-radius: 0 3px 3px 0;
+        }
+        
+        .item-explanation {
+            color: #6c757d;
+            font-size: 10pt;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+        
+        .attributes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .attribute {
+            background: #e9ecef;
+            padding: 5px 8px;
+            border-radius: 3px;
+            font-size: 9pt;
+        }
+        
+        .attribute-key {
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        .attribute-value {
+            color: #6c757d;
+        }
+        
+        /* 교육적 노트 */
+        .educational-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 10pt;
+        }
+        
+        .educational-note::before {
+            content: "💡 교육 포인트: ";
+            font-weight: bold;
+            color: #856404;
+        }
+        
+        /* 요약 섹션 */
+        .summary-section {
+            background: #e8f5e8;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            page-break-inside: avoid;
+        }
+        
+        .summary-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #155724;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .summary-item {
+            background: white;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .summary-item h4 {
+            font-size: 11pt;
+            color: #155724;
+            margin-bottom: 8px;
+        }
+        
+        .summary-item ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .summary-item li {
+            font-size: 10pt;
+            color: #495057;
+            margin-bottom: 3px;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .summary-item li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        /* 빈 상태 메시지 */
+        .empty-state {
+            text-align: center;
+            color: #6c757d;
+            font-style: italic;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border: 1px dashed #dee2e6;
+        }
+        
+        /* 페이지 구분 */
+        .page-break {
+            page-break-before: always;
+        }
+        
+        /* 인쇄 버튼 (화면에서만 표시) */
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11pt;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #0056b3;
+        }
+        
+        @media print {
+            .print-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print()">🖨️ 인쇄하기</button>
+    
+    <!-- 문서 헤더 -->
+    <div class="document-header">
+        <div class="document-title">로버트 프로스트 - The Road Not Taken</div>
+        <div class="document-subtitle">종합 문학 분석 교육 자료</div>
+        <div class="document-info">
+            분석일: 2025년 09월 09일 | 
+            단어 수: 72개 | 
+            글자 수: 368자
+        </div>
+    </div>
+    
+    <!-- 작품 정보 -->
+    <div class="work-info avoid-break">
+        <h2>📖 작품 정보</h2>
+        <div class="work-stats">
+            <div class="stat-item">
+                <span class="stat-number">72</span>
+                <span class="stat-label">단어 수</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">6</span>
+                <span class="stat-label">분석 측면</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">22</span>
+                <span class="stat-label">발견된 기법</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 원문 텍스트 -->
+    <div class="original-text avoid-break">
+        <h3>📜 원문 텍스트</h3>
+        <div><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 1.</span>Two roads diverged in a yellow wood,<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 2.</span>And sorry I could not travel both<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 3.</span>And be one traveler, long I stood<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 4.</span>And looked down one as far as I could<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 5.</span>To where it bent in the undergrowth;<br><br><br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 7.</span>Then took the other, as just as fair,<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 8.</span>And having perhaps the better claim,<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;"> 9.</span>Because it was grassy and wanted wear;<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;">10.</span>Though as for that the passing there<br><span style="color: #6c757d; font-size: 9pt; margin-right: 10px;">11.</span>Had worn them really about the same.</div>
+    </div>
+
+    <div class="analysis-section page-break">
+        <div class="section-header">
+            <span>🎭</span>
+            <span>수사법 분석 (5개 발견)</span>
+        </div>
+        <div class="section-content">
+
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">metaphor</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#1</span>
+                </div>
+                
+                <div class="item-text">"Two roads diverged in a yellow wood"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">유형:</span>
+                        <span class="attribute-value">metaphor</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">비교:</span>
+                        <span class="attribute-value">roads = life choices or paths; yellow wood = a significant stage or decision point in life</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">의미:</span>
+                        <span class="attribute-value">Represents a critical moment of decision-making in one's life, where different paths lead to different futures.</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Symbolizes the universal human experience of facing choices and the uncertainty of their outcomes, adding depth to the narrative.</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        인생의 갈림길과 중요한 선택의 순간을 은유적으로 표현하여 독자로 하여금 삶의 방향성에 대해 성찰하게 합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">simile</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#2</span>
+                </div>
+                
+                <div class="item-text">"Then took the other, as just as fair"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">유형:</span>
+                        <span class="attribute-value">simile</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">비교:</span>
+                        <span class="attribute-value">the second road's fairness = the first road's fairness</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">감정:</span>
+                        <span class="attribute-value">neutrality_assessment</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        'as'를 사용하여 두 길이 외형적으로 비슷하게 매력적임을 직접적으로 비교하며, 선택의 주관성을 암시합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">simile</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#3</span>
+                </div>
+                
+                <div class="item-text">"Had worn them really about the same"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">유형:</span>
+                        <span class="attribute-value">simile</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">비교:</span>
+                        <span class="attribute-value">wear on both roads = similar</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">감정:</span>
+                        <span class="attribute-value">realization_observation</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        두 길의 실제 사용 정도가 비슷하다는 것을 'about the same'으로 비교하여, 덜 밟힌 길을 선택했다는 화자의 초기 믿음에 대한 반전을 제시합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">characterization</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#4</span>
+                </div>
+                
+                <div class="item-text">"Because it was grassy and wanted wear"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">방법:</span>
+                        <span class="attribute-value">personification</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">특성:</span>
+                        <span class="attribute-value">inviting_untouched</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">giving human desire to an inanimate object</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        길이 '닳기를 원한다'는 표현으로 무생물인 길에 인간적인 욕망을 부여하여, 덜 밟힌 길에 대한 화자의 매력과 기대를 강조합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">tone</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#5</span>
+                </div>
+                
+                <div class="item-text">"And having perhaps the better claim, Because it was grassy and wanted wear; Though as for that the passing there Had worn them really about the same."</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">어조:</span>
+                        <span class="attribute-value">reflective_ironic</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">situational_irony</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">감정:</span>
+                        <span class="attribute-value">contemplation_subtle_disillusionment</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        화자가 덜 밟힌 길을 선택했다고 믿었지만, 실제로는 두 길이 비슷하게 닳았다는 깨달음을 통해 선택의 본질과 인간의 자기 기만에 대한 반어적 성찰을 보여줍니다.
+                    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="analysis-section page-break">
+        <div class="section-header">
+            <span>🎵</span>
+            <span>음성 기법 분석 (4개 발견)</span>
+        </div>
+        <div class="section-content">
+
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#1</span>
+                </div>
+                
+                <div class="item-text">"yellow wood, wanted wear; Then took the"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">alliteration</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Creates a gentle, flowing sound, enhancing the natural imagery and the contemplative mood, while also adding a subtle emphasis to certain phrases.</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">smooth, subtle</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        같은 자음의 반복으로 부드러운 소리를 만들어내며, 자연의 이미지를 강조하고 사색적인 분위기를 조성합니다. 특정 구절에 미묘한 강조를 더하기도 합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#2</span>
+                </div>
+                
+                <div class="item-text">"wood/stood/could (A), both/undergrowth (B) in stanza 1; fair/wear/there (C), claim/same (D) in stanza 2"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">rhyme scheme (ABAAB, CDECE)</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Provides a consistent, musical quality, making the poem memorable and contributing to its reflective, almost song-like rhythm. It creates a sense of order and contemplation.</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">consistent, melodic</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        규칙적인 각운은 시에 일관된 음악성을 부여하고, 기억하기 쉽게 만들며, 사색적이고 노래 같은 운율에 기여합니다. 질서와 사색의 느낌을 조성합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#3</span>
+                </div>
+                
+                <div class="item-text">"The overall rhythm of the poem"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">iambic tetrameter</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Creates a steady, measured, and conversational pace, suitable for the speaker's thoughtful deliberation and the reflective nature of the theme. It gives the poem a calm, deliberate mood.</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">steady, contemplative</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        일관된 약강 4보격 운율은 시에 안정적이고 사색적인 속도를 부여하여 화자의 신중한 고민과 주제의 성찰적 본질을 잘 나타냅니다. 차분하고 신중한 분위기를 조성합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#4</span>
+                </div>
+                
+                <div class="item-text">"Repetition of 'And' at the beginning of several lines"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">anaphora (repetition)</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Connects ideas, builds a sense of progression, and emphasizes the speaker's detailed observation and internal monologue. It creates a cumulative, flowing rhythm that draws the reader deeper into the narrative.</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">cumulative, flowing</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        'And'의 반복은 생각의 연결과 진행감을 부여하며, 화자의 세밀한 관찰과 내적 독백을 강조합니다. 독자를 서사 속으로 더 깊이 끌어들이는 누적적이고 유동적인 운율을 만듭니다.
+                    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="analysis-section page-break">
+        <div class="section-header">
+            <span>🔮</span>
+            <span>주제와 상징 분석 (4개 발견)</span>
+        </div>
+        <div class="section-content">
+
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">theme</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#1</span>
+                </div>
+                
+                <div class="item-text">"Two roads diverged in a yellow wood, And sorry I could not travel both And be one traveler, long I stood And looked down one as far as I could To where it bent in the undergrowth;"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">주제:</span>
+                        <span class="attribute-value">Choice and Decision-Making</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">상징:</span>
+                        <span class="attribute-value">Diverging roads</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">의미:</span>
+                        <span class="attribute-value">The central message revolves around the human experience of facing significant choices in life, the inability to experience all paths, and the contemplation of the chosen versus the unchosen. It highlights the weight of decisions and the irreversible nature of time.</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        삶의 중요한 기로에서 선택을 해야 하는 인간의 보편적인 경험과, 선택하지 않은 길에 대한 숙고를 다루는 핵심 주제입니다. 결정의 중요성과 시간의 비가역성을 강조합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">theme</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#2</span>
+                </div>
+                
+                <div class="item-text">"Two roads diverged"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">주제:</span>
+                        <span class="attribute-value">Life's Journey and Paths (Motif)</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">상징:</span>
+                        <span class="attribute-value">The roads</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">의미:</span>
+                        <span class="attribute-value">The roads are the primary symbol and a recurring motif, representing different life paths, opportunities, or philosophical directions one can take. Their divergence signifies a critical juncture where a decision must be made, shaping one's future.</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        길은 인생의 여정, 기회, 또는 철학적 방향을 상징하는 주요 요소이자 반복되는 모티프입니다. 길이 갈라지는 지점은 중요한 결정을 내려야 하는 순간을 의미하며, 이는 개인의 미래를 형성합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">theme</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#3</span>
+                </div>
+                
+                <div class="item-text">"yellow wood"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">주제:</span>
+                        <span class="attribute-value">Transition and Reflection</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">상징:</span>
+                        <span class="attribute-value">Yellow wood (Autumn)</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">의미:</span>
+                        <span class="attribute-value">The 'yellow wood' symbolizes autumn, a season often associated with maturity, change, and reflection. It sets a contemplative and slightly melancholic mood, suggesting a significant moment in time where a life-altering decision is being made.</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        노란 숲은 가을을 상징하며, 변화, 성숙, 그리고 회고의 시기를 나타냅니다. 사색적이고 약간은 우울한 분위기를 조성하여 인생의 중요한 결정이 이루어지는 순간임을 암시합니다.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">theme</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#4</span>
+                </div>
+                
+                <div class="item-text">"Then took the other, as just as fair, And having perhaps the better claim, Because it was grassy and wanted wear; Though as for that the passing there Had worn them really about the same."</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">주제:</span>
+                        <span class="attribute-value">The Perception of Difference and Individuality</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">상징:</span>
+                        <span class="attribute-value">The 'less traveled' road</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">의미:</span>
+                        <span class="attribute-value">This theme explores the human tendency to rationalize choices and the often-illusory nature of perceiving one path as significantly different or 'less traveled' than another. It questions the true extent of individuality in decision-making and the narratives we construct around our choices, suggesting that paths might be more similar than we imagine.</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        선택을 합리화하려는 인간의 경향과, 한 길이 다른 길보다 '덜 다녔다'고 인식하는 것이 종종 환상일 수 있다는 점을 탐구합니다. 결정에 있어 개성의 진정한 의미와 우리가 선택에 대해 만들어내는 서사를 질문하며, 실제로는 길이 크게 다르지 않을 수 있음을 암시합니다.
+                    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="analysis-section page-break">
+        <div class="section-header">
+            <span>✍️</span>
+            <span>문체와 어조 분석 (2개 발견)</span>
+        </div>
+        <div class="section-content">
+
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#1</span>
+                </div>
+                
+                <div class="item-text">"The poem's style is characterized by its flowing narrative and natural diction."</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">complex_sentence_structure_and_accessible_vocabulary</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">creates_a_contemplative_and_personal_reading_experience</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">unhurried_and_reflective</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        일상적인 어휘와 여러 절을 연결하는 유려한 문장 구조를 사용하여 사색적이고 서술적인 흐름을 만들며, 독자가 화자의 내면세계에 몰입하게 함.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">tone</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#2</span>
+                </div>
+                
+                <div class="item-text">"The tone is reflective and subtly ambivalent, expressing a thoughtful deliberation about choices."</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">어조:</span>
+                        <span class="attribute-value">reflective_and_ambivalent</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">first_person_narration_and_juxtaposition_of_ideal_and_reality</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">감정:</span>
+                        <span class="attribute-value">pensiveness_and_deliberation_with_a_hint_of_wistfulness</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        1인칭 시점을 통해 화자의 개인적인 사색과 선택에 대한 복합적인 감정(아쉬움, 현실 인식)을 드러내며, 독자에게도 삶의 선택에 대한 성찰을 유도함.
+                    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="analysis-section page-break">
+        <div class="section-header">
+            <span>🏗️</span>
+            <span>구조와 형식 분석 (4개 발견)</span>
+        </div>
+        <div class="section-content">
+
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#1</span>
+                </div>
+                
+                <div class="item-text">"Two roads diverged in a yellow wood,And sorry I could not travel bothAnd be one traveler, long I stoodAnd looked down one as far as I couldTo where it bent in the undergrowth;Then took the other, as just as fair,And having perhaps the better claim,Because it was grassy and wanted wear;Though as for that the passing thereHad worn them really about the same."</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">Stanzaic structure (two stanzas, ABAAB rhyme scheme, iambic tetrameter)</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Establishes a reflective, narrative tone, guiding the reader through the speaker's dilemma and decision-making process. The consistent form provides a structured framework for exploring complex themes.</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">Consistent meter and rhyme create a steady, contemplative pace, enhancing the poem's musicality and memorability.</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        The poem's formal structure, typical of lyric poetry, allows for a focused exploration of personal feelings and philosophical ideas within a controlled and aesthetically pleasing form.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#2</span>
+                </div>
+                
+                <div class="item-text">"Then took the other"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">Transitional phrase</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Marks the decisive moment of choice, shifting the narrative from deliberation to action and moving the reader's focus from the first road to the second.</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        Simple yet powerful transitional phrases like 'Then took the other' are crucial for guiding the reader through changes in narrative progression, time, or the speaker's thought process.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#3</span>
+                </div>
+                
+                <div class="item-text">"And looked down one as far as I could... Then took the other, as just as fair,And having perhaps the better claim,Because it was grassy and wanted wear;Though as for that the passing thereHad worn them really about the same."</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">Juxtaposition and subtle contrast</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Highlights the speaker's internal conflict and the ambiguity of choice. The initial perceived difference between the roads is immediately undercut, suggesting that choices often appear more distinct than they truly are, leading to a deeper reflection on the nature of decision-making.</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        The contrast between the initial perception of the roads and the speaker's subsequent realization of their similarity is central to the poem's theme, emphasizing the subjective nature of choice and the potential for retrospective rationalization.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">style</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#4</span>
+                </div>
+                
+                <div class="item-text">"And looked down one as far as I could... Then took the other, as just as fair"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">Parallel phrasing and stanzaic structure</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">효과:</span>
+                        <span class="attribute-value">Emphasizes the fundamental similarity of the choices and the speaker's dilemma, reinforcing the idea that both paths, despite initial appearances, might lead to similar outcomes or present similar challenges. This structural repetition underscores the difficulty and the subjective nature of making a significant life choice.</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">리듬:</span>
+                        <span class="attribute-value">The consistent structure creates a sense of balance and inevitability in the decision-making process, reflecting the speaker's careful consideration of each option.</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        Parallel structure in poetry often serves to highlight comparisons or contrasts, creating a sense of balance or reinforcing a central idea. Here, it underscores the speaker's dilemma between two seemingly similar paths.
+                    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="analysis-section page-break">
+        <div class="section-header">
+            <span>👥</span>
+            <span>인물 분석 (3개 발견)</span>
+        </div>
+        <div class="section-content">
+
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">characterization</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#1</span>
+                </div>
+                
+                <div class="item-text">"And sorry I could not travel both"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">방법:</span>
+                        <span class="attribute-value">indirect_characterization</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">특성:</span>
+                        <span class="attribute-value">reflective_and_aware_of_limitations</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">internal_monologue</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        This line reveals the speaker's immediate understanding of the inherent dilemma of choice – that choosing one path means foregoing another. This characterization of a reflective individual grappling with the finality of decisions is central to the poem's exploration of regret and the human condition of choice.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">characterization</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#2</span>
+                </div>
+                
+                <div class="item-text">"long I stood And looked down one as far as I could To where it bent in the undergrowth;"</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">방법:</span>
+                        <span class="attribute-value">indirect_characterization</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">특성:</span>
+                        <span class="attribute-value">deliberative_and_cautious</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">description_of_action</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        The speaker's prolonged pause and careful observation before making a decision highlight a cautious and thoughtful personality. This deliberation emphasizes the weight and significance the speaker places on their choice, contributing to the poem's theme of life's critical junctures.
+                    </div>
+</div>
+            <div class="analysis-item avoid-break">
+                <div class="item-header">
+                    <span class="item-type">characterization</span>
+                    <span style="font-size: 9pt; color: #6c757d;">#3</span>
+                </div>
+                
+                <div class="item-text">"Then took the other, as just as fair, And having perhaps the better claim, Because it was grassy and wanted wear; Though as for that the passing there Had worn them really about the same."</div>
+<div class="attributes-grid">
+                    <div class="attribute">
+                        <span class="attribute-key">방법:</span>
+                        <span class="attribute-value">indirect_characterization</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">특성:</span>
+                        <span class="attribute-value">rationalizing_and_retrospective</span>
+                    </div>
+
+                    <div class="attribute">
+                        <span class="attribute-key">기법:</span>
+                        <span class="attribute-value">internal_monologue_and_contrasting_observations</span>
+                    </div>
+</div>
+                    <div class="educational-note">
+                        This passage reveals the speaker's tendency to rationalize their choice, initially claiming one path was less traveled, only to immediately contradict this observation. This characterization of a person who might retrospectively justify their decisions is crucial for understanding the poem's nuanced message about the subjective nature of memory and the construction of personal narratives around life choices.
+                    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="summary-section page-break">
+        <div class="summary-title">📊 종합 분석 요약</div>
+        <div class="summary-grid">
+            <div class="summary-item">
+                <h4>🎯 주요 발견사항</h4>
+                <ul>
+                    <li>총 22개의 문학적 기법 발견</li>
+                    <li>6개 분석 측면에서 특징 확인</li>
+<li>가장 빈번한 기법: style (9회)</li>
+                </ul>
+            </div>
+            
+            <div class="summary-item">
+                <h4>📚 교육적 활용 방안</h4>
+                <ul>
+                    <li>수사법 학습을 위한 실제 예시 자료</li>
+                    <li>문학적 기법의 효과 분석 연습</li>
+                    <li>창작 활동 시 참고 자료</li>
+                    <li>문학 작품 감상 능력 향상</li>
+                </ul>
+            </div>
+
+            <div class="summary-item">
+                <h4>🔍 수사법 분석</h4>
+                <ul>
+                    <li>5개 기법 발견</li>
+<li>characterization</li><li>metaphor</li><li>tone</li><li>외 1개 더</li></ul></div>
+            <div class="summary-item">
+                <h4>🔍 음성 기법 분석</h4>
+                <ul>
+                    <li>4개 기법 발견</li>
+<li>style</li></ul></div>
+            <div class="summary-item">
+                <h4>🔍 주제와 상징 분석</h4>
+                <ul>
+                    <li>4개 기법 발견</li>
+<li>theme</li></ul></div>
+            <div class="summary-item">
+                <h4>🔍 문체와 어조 분석</h4>
+                <ul>
+                    <li>2개 기법 발견</li>
+<li>style</li><li>tone</li></ul></div>
+            <div class="summary-item">
+                <h4>🔍 구조와 형식 분석</h4>
+                <ul>
+                    <li>4개 기법 발견</li>
+<li>style</li></ul></div>
+            <div class="summary-item">
+                <h4>🔍 인물 분석</h4>
+                <ul>
+                    <li>3개 기법 발견</li>
+<li>characterization</li></ul></div>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 5px; border: 1px solid #c3e6cb;">
+            <h4 style="color: #155724; margin-bottom: 10px;">💡 교사용 지도 팁</h4>
+            <ul style="font-size: 10pt; color: #495057; line-height: 1.6;">
+                <li>각 기법의 예시를 학생들과 함께 찾아보며 이해도를 높이세요</li>
+                <li>비슷한 기법을 사용한 다른 작품과 비교 분석해보세요</li>
+                <li>학생들이 직접 해당 기법을 사용한 문장을 만들어보도록 지도하세요</li>
+                <li>문학적 기법이 작품 전체의 주제와 어떻게 연결되는지 토론해보세요</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // 인쇄 최적화 스크립트
+        window.addEventListener('beforeprint', function() {
+            document.body.classList.add('printing');
+        });
+        
+        window.addEventListener('afterprint', function() {
+            document.body.classList.remove('printing');
+        });
+        
+        // 페이지 로드 시 인쇄 미리보기 최적화
+        document.addEventListener('DOMContentLoaded', function() {
+            // 긴 텍스트 항목에 페이지 브레이크 방지 클래스 추가
+            const items = document.querySelectorAll('.analysis-item');
+            items.forEach(item => {
+                if (item.offsetHeight > 200) {
+                    item.classList.add('avoid-break');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
